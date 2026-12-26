@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+@theme {
+  /* Token warna dasar SMA Negeri 1 Parakansalak (siap digunakan saat tahap desain) */
+  --color-brand-yellow: #f5c400;
+  --color-brand-green: #008a2e;
+  --color-brand-blue: #2b95d6;
+  --color-brand-dark: #14181f;
+}

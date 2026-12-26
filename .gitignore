@@ -1,0 +1,80 @@
+# ==========================================
+# Environment & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+FE/.env
+FE/.env.*
+!FE/.env.example
+BE/.env
+BE/.env.*
+!BE/.env.example
+
+# ==========================================
+# Dependencies & Build Outputs
+# ==========================================
+node_modules/
+FE/node_modules/
+FE/dist/
+FE/dist-ssr/
+FE/*.local
+BE/vendor/
+BE/node_modules/
+BE/public/build/
+BE/public/hot
+BE/public/storage
+BE/storage/*.key
+BE/storage/pail
+BE/bootstrap/cache/*.php
+!BE/bootstrap/cache/.gitignore
+
+# ==========================================
+# Testing, Logs & Temporary Files
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+FE/coverage/
+BE/.phpunit.result.cache
+BE/.phpunit.cache/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+BE/database/database.sqlite
+
+# ==========================================
+# OS & IDE / Editor Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# ==========================================
+# AI Agents, Assistant Skills & Local Tooling
+# (Jangan di-push ke GitHub)
+# ==========================================
+.gemini/
+.agy/
+.antigravity/
+.agents/
+.agent/
+.claude/
+.cursor/
+.windsurf/
+.codex/
+.github/copilot-instructions.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+*.prompt.md
+.mcp.json
+mcp.json
+scratch/
