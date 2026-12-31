@@ -1,9 +1,45 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/typography.css";
+@import "./styles/globals.css";
 
 @theme {
-  /* Token warna dasar SMA Negeri 1 Parakansalak (siap digunakan saat tahap desain) */
-  --color-brand-yellow: #f5c400;
-  --color-brand-green: #008a2e;
-  --color-brand-blue: #2b95d6;
-  --color-brand-dark: #14181f;
+  /* Fonts */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Brand Yellow & Warm Pastels */
+  --color-primary: #ffcc00;
+  --color-primary-hover: #e6b800;
+  --color-primary-dark: #b88b00;
+  --color-primary-light: #fff3bf;
+  --color-primary-soft: #fff9db;
+
+  /* Brand Green */
+  --color-secondary: #019833;
+  --color-secondary-hover: #017a29;
+  --color-secondary-dark: #0b5d27;
+  --color-secondary-light: #e8f5ec;
+  --color-forest-deep: #132519;
+
+  /* Neutral */
+  --color-canvas: #fcfaf0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f1de;
+  --color-ink: #1a211b;
+  --color-ink-secondary: #4b554d;
+  --color-ink-muted: #6e7770;
+  --color-line: #e5dec2;
+
+  /* Semantic */
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+  --color-info: #1d749f;
+
+  /* Backwards-compatible base tokens */
+  --color-brand-yellow: #ffcc00;
+  --color-brand-green: #019833;
+  --color-brand-blue: #1d749f;
+  --color-brand-dark: #1a211b;
 }

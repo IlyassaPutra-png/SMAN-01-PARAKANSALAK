@@ -1,0 +1,78 @@
+import type { SchoolEvent } from '@/types'
+
+export const schoolEvents: SchoolEvent[] = [
+  {
+    id: 'evt-1',
+    title: 'Rapat Persiapan Semester Genap (Ilustratif)',
+    date: '2027-01-04',
+    category: 'Akademik',
+    location: 'Ruang Guru SMAN 1 Parakansalak',
+    description: 'Koordinasi perangkat ajar dan jadwal pelajaran semester genap bagi dewan guru.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-2',
+    title: 'Hari Pertama Masuk Semester Genap (Ilustratif)',
+    date: '2027-01-11',
+    category: 'Akademik',
+    location: 'Lingkungan Sekolah',
+    description: 'Upacara pembukaan semester genap dan pengarahan wali kelas.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-3',
+    title: 'Sosialisasi SNBP & Perguruan Tinggi Kelas XII (Ilustratif)',
+    date: '2027-01-19',
+    category: 'Akademik',
+    location: 'Aula Sekolah',
+    description: 'Pendampingan pengisian data dan pemetaan pilihan jurusan bersama tim BK.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-4',
+    title: 'Pemilihan Pengurus OSIS Periode Baru (Ilustratif)',
+    date: '2027-01-27',
+    category: 'Kesiswaan',
+    location: 'Lapangan Utama',
+    description: 'Pesta demokrasi pelajar melalui pemungutan suara langsung oleh seluruh warga sekolah.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-5',
+    title: 'Simulasi Asesmen Tengah Semester (Ilustratif)',
+    date: '2027-02-15',
+    category: 'Ujian',
+    location: 'Ruang Kelas & Lab Komputer',
+    description: 'Uji kesiapan sistem dan materi bagi peserta didik kelas X, XI, dan XII.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-6',
+    title: 'Gelar Karya Projek P5 & Pentas Seni (Ilustratif)',
+    date: '2027-02-25',
+    category: 'Kesiswaan',
+    location: 'Lapangan Utama Sekolah',
+    description: 'Pameran hasil projek profil pelajar Pancasila dan apresiasi seni siswa.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-7',
+    title: 'Prakiraan Asesmen Sumatif Akhir Tahun Kelas XII (Ilustratif)',
+    date: '2027-03-15',
+    category: 'Ujian',
+    location: 'Ruang Ujian Sekolah',
+    description: 'Evaluasi akhir jenjang bagi peserta didik kelas XII sesuai kalender pendidikan.',
+    isIllustrative: true,
+  },
+  {
+    id: 'evt-8',
+    title: 'Prakiraan Informasi Awal SPMB / PPDB Jawa Barat (Ilustratif)',
+    date: '2027-05-10',
+    category: 'SPMB',
+    location: 'Portal Resmi Disdik Jabar & Posko Sekolah',
+    description: 'Jadwal resmi menunggu pengumuman Dinas Pendidikan Provinsi Jawa Barat.',
+    isIllustrative: true,
+  },
+]
+
+export const eventCategories = ['Semua', 'Akademik', 'Kesiswaan', 'Ujian', 'SPMB', 'Libur'] as const
