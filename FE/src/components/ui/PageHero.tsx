@@ -24,19 +24,14 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative overflow-hidden border-b border-line bg-pastel-yellow editorial-grid-pattern',
+        'relative overflow-hidden border-b border-line bg-pastel-yellow editorial-grid-pattern pt-24 sm:pt-28',
         className,
       )}
     >
-      {/* Clean solid two-tone architectural bar (no gradient slop) */}
-      <div className="flex h-1.5 w-full" aria-hidden="true">
-        <div className="w-2/3 bg-primary" />
-        <div className="w-1/3 bg-secondary" />
-      </div>
       <CrestWatermark className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 text-secondary opacity-70" />
       <DotMatrix className="pointer-events-none absolute bottom-4 left-6 h-24 w-24 text-primary-dark opacity-60 hidden lg:block" />
 
-      <div className="editorial-container relative z-10 py-12 sm:py-16">
+      <div className="editorial-container relative z-10 py-10 sm:py-14">
         <Breadcrumb items={breadcrumbs} className="mb-6" />
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

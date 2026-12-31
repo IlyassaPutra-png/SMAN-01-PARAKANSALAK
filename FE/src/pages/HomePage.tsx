@@ -11,7 +11,6 @@ import {
   MapPin,
   Newspaper,
   PhoneCall,
-  Sparkles,
   Users,
 } from 'lucide-react'
 import {
@@ -47,7 +46,7 @@ export function HomePage() {
   return (
     <div>
       {/* C. Full-Scale Campus Editorial Hero with /bg-sman.webp */}
-      <section className="relative flex min-h-[660px] lg:min-h-[760px] items-center overflow-hidden border-b border-line bg-forest-deep">
+      <section className="relative flex min-h-[700px] lg:min-h-[780px] items-center overflow-hidden border-b border-line bg-forest-deep pt-24 sm:pt-28">
         {/* Authentic Campus Building Background */}
         <img
           src="/bg-sman.webp"
@@ -57,7 +56,7 @@ export function HomePage() {
 
         {/* Uniform Dark Forest Scrim for High Contrast while keeping building clear */}
         <div
-          className="absolute inset-0 bg-[#111913]/72"
+          className="absolute inset-0 bg-[#101812]/74"
           aria-hidden="true"
         />
 
@@ -121,22 +120,19 @@ export function HomePage() {
               </div>
             </motion.div>
 
-            {/* Right High-Contrast White Editorial Identity Card */}
+            {/* Right Sleek Editorial Identity Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12 }}
               className="lg:col-span-5 lg:flex lg:justify-end"
             >
-              <Card
-                accent="top-yellow"
-                className="w-full max-w-md bg-surface p-6 text-ink shadow-[var(--shadow-lg)] sm:p-7"
-              >
+              <div className="w-full max-w-md rounded-3xl border border-white/60 bg-white/95 p-6 text-ink shadow-[0_20px_50px_rgba(16,24,18,0.28)] backdrop-blur-xl sm:p-7">
                 <div className="flex items-center gap-4 border-b border-line pb-5">
                   <img
                     src={schoolInfo.logoPath}
                     alt={`Logo ${schoolInfo.name}`}
-                    className="h-16 w-16 rounded-[var(--radius-md)] border border-line bg-white p-1 object-contain"
+                    className="h-16 w-16 rounded-2xl border border-line bg-white p-1 object-contain shadow-[var(--shadow-xs)]"
                   />
                   <div>
                     <Badge variant="green" size="sm">
@@ -155,58 +151,50 @@ export function HomePage() {
                 <div className="mt-5 grid grid-cols-2 gap-3.5">
                   <Link
                     to="/ppdb"
-                    className="group rounded-[var(--radius-lg)] border border-primary/50 bg-primary-soft p-3.5 transition-all hover:-translate-y-0.5 hover:border-primary"
+                    className="group flex flex-col justify-between rounded-2xl border border-primary/50 bg-primary-soft p-4 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-sm)]"
                   >
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-secondary-dark">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
                       Penerimaan
                     </span>
-                    <span className="mt-1 flex items-center justify-between font-display text-sm font-bold text-ink">
-                      SPMB / PPDB
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <span className="font-display text-sm font-extrabold text-ink">
+                        SPMB / PPDB
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-ink transition-transform group-hover:translate-x-0.5">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                   </Link>
 
                   <Link
                     to="/berita"
-                    className="group rounded-[var(--radius-lg)] border border-secondary/30 bg-secondary-light p-3.5 transition-all hover:-translate-y-0.5 hover:border-secondary"
+                    className="group flex flex-col justify-between rounded-2xl border border-secondary/25 bg-secondary-light p-4 transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-sm)]"
                   >
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-secondary-dark">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary-dark">
                       Publikasi
                     </span>
-                    <span className="mt-1 flex items-center justify-between font-display text-sm font-bold text-ink">
-                      Berita Terbaru
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                    </span>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <span className="font-display text-sm font-extrabold text-ink">
+                        Berita Baru
+                      </span>
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-white transition-transform group-hover:translate-x-0.5">
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                   </Link>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between rounded-[var(--radius-md)] bg-surface-muted px-3.5 py-2.5 text-xs text-ink-secondary">
+                <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface-muted px-4 py-2.5 text-xs text-ink-secondary">
                   <span>Foto: Gedung Utama Sekolah</span>
-                  <Link to="/galeri" className="font-semibold text-secondary-dark hover:underline">
+                  <Link to="/galeri" className="font-bold text-secondary-dark hover:underline">
                     Galeri →
                   </Link>
                 </div>
-              </Card>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
-
-      {/* Editorial Identity Strip (Solid School Yellow) */}
-      <div className="border-b border-line bg-primary">
-        <div className="editorial-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3.5 text-xs font-extrabold uppercase tracking-wider text-ink sm:text-[13px]">
-          <span className="inline-flex items-center gap-2">
-            <Sparkles className="h-4 w-4" />
-            {schoolInfo.motto}
-          </span>
-          <span className="hidden sm:inline text-ink/35">•</span>
-          <span>Kurikulum Merdeka</span>
-          <span className="hidden md:inline text-ink/35">•</span>
-          <span className="hidden md:inline">Pembinaan Prestasi & Karakter</span>
-          <span className="hidden lg:inline text-ink/35">•</span>
-          <span className="hidden lg:inline">Kabupaten Sukabumi, Jawa Barat</span>
-        </div>
-      </div>
 
       {/* D. Quick Access Section — Warm Translucent Pastel Yellow Background */}
       <section className="relative overflow-hidden bg-pastel-yellow-soft py-16 sm:py-20 lg:py-24">
@@ -222,15 +210,15 @@ export function HomePage() {
             {/* 01 Large Featured Tile: Profil */}
             <Link
               to="/profil"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-primary/60 border-t-[4px] border-t-primary bg-primary-soft p-7 transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lg)] md:col-span-5"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-primary/50 bg-primary-soft p-7 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-1 hover:border-primary hover:shadow-[var(--shadow-lg)] md:col-span-5"
             >
               <CrestWatermark className="absolute -right-8 -bottom-8 h-48 w-48 text-primary-dark" />
               <div className="relative z-10 space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-primary text-ink shadow-[var(--shadow-xs)]">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-ink shadow-[var(--shadow-xs)]">
                     <Compass className="h-6 w-6" />
                   </div>
-                  <span className="font-display text-sm font-extrabold tracking-widest text-ink/45">
+                  <span className="rounded-full bg-white/80 px-3 py-1 font-display text-xs font-extrabold tracking-widest text-ink">
                     01
                   </span>
                 </div>
@@ -242,24 +230,26 @@ export function HomePage() {
                   Parakansalak.
                 </p>
               </div>
-              <span className="relative z-10 mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-ink">
-                <span>Buka Profil</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
+              <div className="relative z-10 mt-7 flex items-center justify-between">
+                <span className="text-sm font-bold text-ink">Buka Profil</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
             </Link>
 
             {/* 02 Medium Tile: Akademik */}
             <Link
               to="/akademik"
-              className="group relative flex flex-col justify-between overflow-hidden rounded-[var(--radius-xl)] border border-secondary/35 border-t-[4px] border-t-secondary bg-secondary-light p-7 transition-all hover:-translate-y-1 hover:shadow-[var(--shadow-lg)] md:col-span-4"
+              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-secondary/30 bg-secondary-light p-7 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-1 hover:border-secondary hover:shadow-[var(--shadow-lg)] md:col-span-4"
             >
               <DiagonalAccent className="absolute right-0 bottom-0 h-32 w-32 text-secondary" />
               <div className="relative z-10 space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] bg-secondary text-white shadow-[var(--shadow-xs)]">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-white shadow-[var(--shadow-xs)]">
                     <BookOpen className="h-6 w-6" />
                   </div>
-                  <span className="font-display text-sm font-extrabold tracking-widest text-secondary-dark/50">
+                  <span className="rounded-full bg-white/80 px-3 py-1 font-display text-xs font-extrabold tracking-widest text-secondary-dark">
                     02
                   </span>
                 </div>
@@ -268,20 +258,22 @@ export function HomePage() {
                   Program pembelajaran Kurikulum Merdeka, fasilitas, dan kalender pendidikan.
                 </p>
               </div>
-              <span className="relative z-10 mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-secondary-dark">
-                <span>Lihat Akademik</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </span>
+              <div className="relative z-10 mt-7 flex items-center justify-between">
+                <span className="text-sm font-bold text-secondary-dark">Lihat Akademik</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-secondary-dark shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
             </Link>
 
             {/* 03 & 04 Stacked Compact Tiles */}
             <div className="grid grid-cols-1 gap-5 md:col-span-3">
               <Link
                 to="/prestasi"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-xl)] border border-line border-l-[4px] border-l-primary bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary-light text-ink">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-ink">
                     <Award className="h-5 w-5" />
                   </div>
                   <div>
@@ -291,15 +283,17 @@ export function HomePage() {
                     <h3 className="font-display text-lg font-bold text-ink">Prestasi</h3>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-primary">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
 
               <Link
                 to="/berita"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-[var(--radius-xl)] border border-line border-l-[4px] border-l-secondary bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-ink/30 hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-secondary-light text-secondary-dark">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-light text-secondary-dark">
                     <Newspaper className="h-5 w-5" />
                   </div>
                   <div>
@@ -309,18 +303,20 @@ export function HomePage() {
                     <h3 className="font-display text-lg font-bold text-ink">Berita Sekolah</h3>
                   </div>
                 </div>
-                <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-secondary group-hover:text-white">
+                  <ArrowRight className="h-4 w-4" />
+                </span>
               </Link>
             </div>
 
             {/* Bottom Row: 05, 06, 07 */}
             <Link
               to="/ekstrakurikuler"
-              className="group flex items-center justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary-soft text-ink">
-                  <Users className="h-5 w-5 text-secondary-dark" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                  <Users className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-ink">Ekstrakurikuler</h3>
@@ -329,39 +325,45 @@ export function HomePage() {
                   </p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
 
             <Link
               to="/galeri"
-              className="group flex items-center justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary-soft text-ink">
-                  <Images className="h-5 w-5 text-secondary-dark" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                  <Images className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-ink">Galeri Dokumentasi</h3>
                   <p className="text-xs text-ink-secondary">Arsip visual kegiatan & fasilitas</p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
 
             <Link
               to="/kontak"
-              className="group flex items-center justify-between rounded-[var(--radius-xl)] border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
               <div className="flex items-center gap-4">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary-soft text-ink">
-                  <PhoneCall className="h-5 w-5 text-secondary-dark" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                  <PhoneCall className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-ink">Hubungi Kami</h3>
                   <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
                 </div>
               </div>
-              <ArrowRight className="h-4 w-4 text-ink-muted transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
           </div>
         </div>
