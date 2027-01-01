@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react'
 import { Button, EmptyState } from '@/components/ui'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
@@ -12,7 +11,6 @@ export function NotFoundPage() {
         description="Maaf, halaman yang Anda tuju tidak tersedia atau alamat URL telah berubah."
         action={
           <Button to="/" variant="primary" size="md">
-            <ArrowLeft className="h-4 w-4" />
             <span>Kembali ke Beranda</span>
           </Button>
         }

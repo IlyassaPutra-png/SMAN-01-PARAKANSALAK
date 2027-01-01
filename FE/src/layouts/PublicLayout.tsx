@@ -52,8 +52,17 @@ export function PublicLayout() {
   const [mobileOpen, setMobileOpen] = React.useState(false)
   const [dropdownOpen, setDropdownOpen] = React.useState(false)
   const [mobileAcademicOpen, setMobileAcademicOpen] = React.useState(false)
+  const [isScrolled, setIsScrolled] = React.useState(false)
   const dropdownRef = React.useRef<HTMLDivElement>(null)
   const location = useLocation()
+
+  // Track scroll for translucent navbar state
+  React.useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   // Scroll to top on route change
   React.useEffect(() => {
@@ -97,8 +106,15 @@ export function PublicLayout() {
       </a>
 
       {/* Floating Translucent Pill Navbar */}
-      <header className="fixed inset-x-0 top-3.5 z-50 px-3 sm:top-5 sm:px-6 lg:px-10">
-        <div className="mx-auto flex h-[64px] max-w-[1380px] items-center justify-between gap-4 rounded-full border border-white/75 bg-white/82 px-2.5 shadow-[0_10px_32px_rgba(19,37,25,0.12)] backdrop-blur-xl sm:h-[68px] sm:px-3.5">
+      <header className="fixed inset-x-0 top-4 z-50 px-4 sm:top-5 sm:px-8 lg:px-12">
+        <div
+          className={cn(
+            'mx-auto flex h-[62px] max-w-[1240px] items-center justify-between gap-4 rounded-full border px-2.5 transition-all duration-300 sm:h-[66px] sm:px-3.5',
+            isScrolled
+              ? 'border-white/55 bg-white/65 shadow-[0_16px_42px_rgba(16,24,18,0.18)] backdrop-blur-2xl'
+              : 'border-white/75 bg-white/88 shadow-[0_14px_38px_rgba(16,24,18,0.16)] backdrop-blur-xl',
+          )}
+        >
           {/* Left Logo Pill */}
           <Link
             to="/"

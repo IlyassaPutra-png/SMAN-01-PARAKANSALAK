@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
-  ArrowRight,
   Award,
   BookOpen,
   CalendarDays,
   Compass,
   GraduationCap,
   Images,
-  MapPin,
   Newspaper,
   PhoneCall,
   Users,
@@ -45,153 +43,150 @@ export function HomePage() {
 
   return (
     <div>
-      {/* C. Full-Scale Campus Editorial Hero with /bg-sman.webp */}
-      <section className="relative flex min-h-[700px] lg:min-h-[780px] items-center overflow-hidden border-b border-line bg-forest-deep pt-24 sm:pt-28">
-        {/* Authentic Campus Building Background */}
+      {/* C. Dark Charcoal & Slate Editorial Hero with Antimainstream Geometric Shapes & Brand Ambassadors */}
+      <section className="relative flex min-h-[650px] lg:min-h-[720px] items-end overflow-hidden border-b border-line bg-[#14171a] pt-28 sm:pt-32">
+        {/* Authentic Campus Building Background (Softly Blurred) */}
         <img
           src="/bg-sman.webp"
           alt="Gedung Utama SMA Negeri 1 Parakansalak"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[2.5px]"
         />
 
-        {/* Uniform Dark Forest Scrim for High Contrast while keeping building clear */}
+        {/* Dark Charcoal / Slate Gray Gradient Scrim */}
         <div
-          className="absolute inset-0 bg-[#101812]/74"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111316]/90 via-[#16191d]/84 to-[#111316]/80 lg:bg-gradient-to-r lg:from-[#111316]/95 lg:via-[#171a1e]/84 lg:via-52% lg:to-[#171a1e]/35"
           aria-hidden="true"
         />
 
         {/* Subtle Architectural Grid Lines */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-15"
+          className="pointer-events-none absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.16) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
             backgroundSize: '72px 72px',
           }}
           aria-hidden="true"
         />
 
-        <div className="editorial-container relative z-10 py-16 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Oversized Editorial Watermark Typography Behind BAs */}
+        <div
+          className="pointer-events-none absolute -right-6 bottom-12 hidden select-none font-display text-[150px] font-black leading-none tracking-tighter text-white/[0.035] lg:block xl:text-[185px]"
+          aria-hidden="true"
+        >
+          SMANSA
+        </div>
+
+        <div className="editorial-container relative z-10 w-full">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-4">
             {/* Left Editorial Typography */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="space-y-6 lg:col-span-7"
+              className="space-y-6 pb-12 pt-6 sm:pb-16 lg:col-span-6 lg:pb-20 lg:pt-10"
             >
-              {/* Solid Pastel-Yellow Pill with Dark Ink for 100% Readability */}
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full bg-primary-light px-4 py-1.5 shadow-[var(--shadow-sm)]">
-                <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
-                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
-                  {schoolInfo.motto}
-                </span>
-                <span className="text-ink/35">•</span>
-                <span className="text-xs font-semibold text-ink-secondary">
-                  Kabupaten Sukabumi
-                </span>
+              <div className="flex items-center gap-3">
+                <span className="h-2 w-2 rotate-45 bg-primary" />
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
+                  {schoolInfo.motto} / Sukabumi
+                </p>
+                <span className="hidden h-px w-14 bg-gradient-to-r from-primary/70 to-transparent sm:inline-block" />
               </div>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[64px]">
-                Menumbuhkan Generasi{' '}
-                <span className="inline-block rounded-[var(--radius-md)] bg-primary px-3 py-0.5 text-ink">
-                  Cerdas & Berkarakter
-                </span>{' '}
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px] xl:text-[60px]">
+                Menumbuhkan{' '}
+                <span className="text-primary">Generasi Cerdas &amp; Berkarakter</span>{' '}
                 yang Berdaya Saing.
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg lg:text-[19px]">
+              <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                 {schoolInfo.hero.subheadline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button to="/akademik" variant="primary" size="lg" className="h-13 px-7 text-base">
-                  <span>Jelajahi Sekolah</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Button
                   to="/profil"
+                  variant="primary"
+                  size="lg"
+                  className="h-12 px-6 text-sm font-bold shadow-[var(--shadow-sm)]"
+                >
+                  <span>Tentang Kami</span>
+                </Button>
+                <Button
+                  to="/ppdb"
                   variant="outline"
                   size="lg"
-                  className="h-13 border-white bg-surface px-7 text-base text-ink hover:bg-primary-soft"
+                  className="h-12 border-white bg-white px-6 text-sm font-bold text-ink hover:bg-primary-soft"
                 >
-                  <span>Profil Sekolah</span>
+                  <span>SPMB / PPDB</span>
                 </Button>
               </div>
-            </motion.div>
 
-            {/* Right Sleek Editorial Identity Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12 }}
-              className="lg:col-span-5 lg:flex lg:justify-end"
-            >
-              <div className="w-full max-w-md rounded-3xl border border-white/60 bg-white/95 p-6 text-ink shadow-[0_20px_50px_rgba(16,24,18,0.28)] backdrop-blur-xl sm:p-7">
-                <div className="flex items-center gap-4 border-b border-line pb-5">
-                  <img
-                    src={schoolInfo.logoPath}
-                    alt={`Logo ${schoolInfo.name}`}
-                    className="h-16 w-16 rounded-2xl border border-line bg-white p-1 object-contain shadow-[var(--shadow-xs)]"
-                  />
-                  <div>
-                    <Badge variant="green" size="sm">
-                      Portal Resmi Sekolah
-                    </Badge>
-                    <h2 className="mt-1.5 font-display text-xl font-extrabold text-ink">
-                      {schoolInfo.name}
-                    </h2>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-ink-secondary">
-                      <MapPin className="h-3.5 w-3.5 text-secondary" />
-                      {schoolInfo.locationShort}
-                    </p>
-                  </div>
+              {/* Minimalist Editorial Stat Strip */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-white/90">
+                <div>
+                  <p className="font-display text-lg font-extrabold text-primary">900+</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Peserta Didik
+                  </p>
                 </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-3.5">
-                  <Link
-                    to="/ppdb"
-                    className="group flex flex-col justify-between rounded-2xl border border-primary/50 bg-primary-soft p-4 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
-                      Penerimaan
-                    </span>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-extrabold text-ink">
-                        SPMB / PPDB
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-ink transition-transform group-hover:translate-x-0.5">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    to="/berita"
-                    className="group flex flex-col justify-between rounded-2xl border border-secondary/25 bg-secondary-light p-4 transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary-dark">
-                      Publikasi
-                    </span>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-extrabold text-ink">
-                        Berita Baru
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-white transition-transform group-hover:translate-x-0.5">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </Link>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-white">Kurikulum</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Nasional &amp; Riset
+                  </p>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface-muted px-4 py-2.5 text-xs text-ink-secondary">
-                  <span>Foto: Gedung Utama Sekolah</span>
-                  <Link to="/galeri" className="font-bold text-secondary-dark hover:underline">
-                    Galeri →
-                  </Link>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-secondary-light">Negeri</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Kab. Sukabumi
+                  </p>
                 </div>
               </div>
             </motion.div>
+
+            {/* Right Large Brand Ambassadors with Crisp Offset Geometric Frame */}
+            <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+              {/* Antimainstream Offset Geometric Architectural Frame Behind Duo */}
+              <div
+                className="pointer-events-none absolute bottom-0 left-1/2 h-[330px] w-[300px] -translate-x-1/2 sm:h-[420px] sm:w-[400px] lg:left-auto lg:right-4 lg:translate-x-0 lg:h-[490px] lg:w-[460px]"
+                aria-hidden="true"
+              >
+                {/* Tilted Dark-Glass Backing Plate */}
+                <div className="absolute inset-0 -rotate-3 rounded-t-[44px] border border-white/15 bg-white/[0.04] backdrop-blur-[2px]" />
+                {/* Sharp Yellow Corner Accent */}
+                <div className="absolute -left-2 top-10 h-24 w-1.5 rounded-full bg-primary shadow-[0_0_16px_rgba(255,204,0,0.45)]" />
+                {/* Sharp Green Corner Accent */}
+                <div className="absolute -right-2 top-24 h-20 w-1.5 rounded-full bg-secondary shadow-[0_0_16px_rgba(1,152,51,0.45)]" />
+                {/* Clean Dot Matrix at Top-Right */}
+                <DotMatrix className="absolute -right-6 -top-8 h-24 w-24 text-white/30" />
+              </div>
+
+              <div className="relative flex items-end justify-center">
+                {/* Left BA (Cowo) */}
+                <motion.img
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.12 }}
+                  src="/ba-cowo-nobg.webp"
+                  alt="Duta Pelajar Putra SMA Negeri 1 Parakansalak"
+                  className="relative z-10 -mr-10 h-[370px] w-auto select-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] sm:-mr-12 sm:h-[460px] lg:h-[540px] xl:h-[590px]"
+                />
+
+                {/* Right BA (Cewe) */}
+                <motion.img
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.2 }}
+                  src="/ba-cewe-nobg.webp"
+                  alt="Duta Pelajar Putri SMA Negeri 1 Parakansalak"
+                  className="relative z-20 -ml-4 h-[380px] w-auto select-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] sm:-ml-6 sm:h-[475px] lg:h-[555px] xl:h-[605px]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -230,10 +225,9 @@ export function HomePage() {
                   Parakansalak.
                 </p>
               </div>
-              <div className="relative z-10 mt-7 flex items-center justify-between">
-                <span className="text-sm font-bold text-ink">Buka Profil</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="h-4 w-4" />
+              <div className="relative z-10 mt-7">
+                <span className="inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-ink shadow-[var(--shadow-xs)] transition-colors group-hover:bg-primary">
+                  Buka Profil
                 </span>
               </div>
             </Link>
@@ -258,10 +252,9 @@ export function HomePage() {
                   Program pembelajaran Kurikulum Merdeka, fasilitas, dan kalender pendidikan.
                 </p>
               </div>
-              <div className="relative z-10 mt-7 flex items-center justify-between">
-                <span className="text-sm font-bold text-secondary-dark">Lihat Akademik</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-secondary-dark shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="h-4 w-4" />
+              <div className="relative z-10 mt-7">
+                <span className="inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-secondary-dark shadow-[var(--shadow-xs)] transition-colors group-hover:bg-secondary group-hover:text-white">
+                  Lihat Akademik
                 </span>
               </div>
             </Link>
@@ -270,100 +263,85 @@ export function HomePage() {
             <div className="grid grid-cols-1 gap-5 md:col-span-3">
               <Link
                 to="/prestasi"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-ink">
-                    <Award className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                      03 • Apresiasi
-                    </span>
-                    <h3 className="font-display text-lg font-bold text-ink">Prestasi</h3>
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-ink">
+                  <Award className="h-5 w-5" />
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-primary">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                    03 • Apresiasi
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                    Prestasi
+                  </h3>
+                </div>
               </Link>
 
               <Link
                 to="/berita"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-light text-secondary-dark">
-                    <Newspaper className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                      04 • Publikasi
-                    </span>
-                    <h3 className="font-display text-lg font-bold text-ink">Berita Sekolah</h3>
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-light text-secondary-dark">
+                  <Newspaper className="h-5 w-5" />
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-secondary group-hover:text-white">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                    04 • Publikasi
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                    Berita Sekolah
+                  </h3>
+                </div>
               </Link>
             </div>
 
             {/* Bottom Row: 05, 06, 07 */}
             <Link
               to="/ekstrakurikuler"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Ekstrakurikuler</h3>
-                  <p className="text-xs text-ink-secondary">
-                    Pramuka, Paskibra, KIR, Seni & Olahraga
-                  </p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <Users className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Ekstrakurikuler
+                </h3>
+                <p className="text-xs text-ink-secondary">
+                  Pramuka, Paskibra, KIR, Seni & Olahraga
+                </p>
+              </div>
             </Link>
 
             <Link
               to="/galeri"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <Images className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Galeri Dokumentasi</h3>
-                  <p className="text-xs text-ink-secondary">Arsip visual kegiatan & fasilitas</p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <Images className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Galeri Dokumentasi
+                </h3>
+                <p className="text-xs text-ink-secondary">Arsip visual kegiatan & fasilitas</p>
+              </div>
             </Link>
 
             <Link
               to="/kontak"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <PhoneCall className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Hubungi Kami</h3>
-                  <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <PhoneCall className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Hubungi Kami
+                </h3>
+                <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
+              </div>
             </Link>
           </div>
         </div>
@@ -452,7 +430,6 @@ export function HomePage() {
             <div className="pt-2">
               <Button to="/profil" variant="secondary" size="lg">
                 <span>Pelajari Profil Lengkap</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>
@@ -515,7 +492,6 @@ export function HomePage() {
             action={
               <Button to="/berita" variant="outline" size="md">
                 <span>Lihat Semua Berita</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -544,7 +520,6 @@ export function HomePage() {
             action={
               <Button to="/prestasi" variant="secondary" size="md">
                 <span>Semua Prestasi</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -567,7 +542,6 @@ export function HomePage() {
             action={
               <Button to="/galeri" variant="outline" size="md">
                 <span>Buka Galeri Lengkap</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -681,7 +655,6 @@ export function HomePage() {
               <div className="relative z-10 mt-8">
                 <Button to="/ppdb" variant="dark" size="lg" className="w-full">
                   <span>Lihat Informasi Lengkap SPMB / PPDB</span>
-                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </Card>
