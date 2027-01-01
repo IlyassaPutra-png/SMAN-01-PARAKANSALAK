@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, CalendarDays, Check, Layers } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, Layers } from 'lucide-react'
 import { Badge, Button, Card, ImageContainer, PageHero, SectionHeading } from '@/components/ui'
 import { EventCard } from '@/components/cards'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
@@ -115,7 +115,6 @@ export function AcademicPage() {
               action={
                 <Button to="/kalender-akademik" variant="outline" size="sm">
                   <span>Buka Kalender</span>
-                  <ArrowRight className="h-4 w-4" />
                 </Button>
               }
             />
@@ -144,7 +143,6 @@ export function AcademicPage() {
               <div className="mt-6">
                 <Button to="/ekstrakurikuler" variant="secondary" size="md" className="w-full">
                   <span>Lihat Daftar Ekstrakurikuler</span>
-                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </Card>

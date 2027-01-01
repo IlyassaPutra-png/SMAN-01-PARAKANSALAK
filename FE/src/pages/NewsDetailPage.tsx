@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { ArrowLeft, Calendar, Clock, User } from 'lucide-react'
+import { Calendar, Clock, User } from 'lucide-react'
 import {
   Badge,
   Breadcrumb,
@@ -31,7 +31,6 @@ export function NewsDetailPage() {
           description="Artikel yang Anda cari mungkin telah dipindahkan atau tautannya tidak sesuai."
           action={
             <Button to="/berita" variant="primary">
-              <ArrowLeft className="h-4 w-4" />
               <span>Kembali ke Daftar Berita</span>
             </Button>
           }
@@ -110,7 +109,6 @@ export function NewsDetailPage() {
 
             <div className="flex items-center justify-between border-t border-line pt-6">
               <Button to="/berita" variant="outline" size="md">
-                <ArrowLeft className="h-4 w-4" />
                 <span>Kembali ke Berita</span>
               </Button>
             </div>

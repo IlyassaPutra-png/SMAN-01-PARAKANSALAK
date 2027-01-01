@@ -1,14 +1,12 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import {
-  ArrowRight,
   Award,
   BookOpen,
   CalendarDays,
   Compass,
   GraduationCap,
   Images,
-  MapPin,
   Newspaper,
   PhoneCall,
   Users,
@@ -45,153 +43,292 @@ export function HomePage() {
 
   return (
     <div>
-      {/* C. Full-Scale Campus Editorial Hero with /bg-sman.webp */}
-      <section className="relative flex min-h-[700px] lg:min-h-[780px] items-center overflow-hidden border-b border-line bg-forest-deep pt-24 sm:pt-28">
-        {/* Authentic Campus Building Background */}
+      {/* C. Dark Charcoal & Slate Editorial Hero with 3D Architectural Shapes & Brand Ambassadors */}
+      <section className="relative flex min-h-[640px] lg:min-h-[700px] items-end overflow-hidden border-b border-line bg-[#14171a] pt-24 sm:pt-28">
+        {/* Authentic Campus Building Background (Softly Blurred) */}
         <img
           src="/bg-sman.webp"
           alt="Gedung Utama SMA Negeri 1 Parakansalak"
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[2.5px]"
         />
 
-        {/* Uniform Dark Forest Scrim for High Contrast while keeping building clear */}
+        {/* Dark Charcoal / Slate Gray Gradient Scrim */}
         <div
-          className="absolute inset-0 bg-[#101812]/74"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#111316]/90 via-[#16191d]/84 to-[#111316]/80 lg:bg-gradient-to-r lg:from-[#111316]/95 lg:via-[#171a1e]/84 lg:via-52% lg:to-[#171a1e]/35"
           aria-hidden="true"
         />
 
         {/* Subtle Architectural Grid Lines */}
         <div
-          className="pointer-events-none absolute inset-0 opacity-15"
+          className="pointer-events-none absolute inset-0 opacity-20"
           style={{
             backgroundImage:
-              'linear-gradient(to right, rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.16) 1px, transparent 1px)',
+              'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
             backgroundSize: '72px 72px',
           }}
           aria-hidden="true"
         />
 
-        <div className="editorial-container relative z-10 py-16 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        {/* Oversized Editorial Watermark Typography Behind BAs */}
+        <div
+          className="pointer-events-none absolute -right-6 bottom-12 hidden select-none font-display text-[150px] font-black leading-none tracking-tighter text-white/[0.035] lg:block xl:text-[185px]"
+          aria-hidden="true"
+        >
+          SMANSA
+        </div>
+
+        <div className="editorial-container relative z-10 w-full">
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-4">
             {/* Left Editorial Typography */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="space-y-6 lg:col-span-7"
+              className="space-y-6 pb-12 pt-6 sm:pb-16 lg:col-span-6 lg:pb-20 lg:pt-10"
             >
-              {/* Solid Pastel-Yellow Pill with Dark Ink for 100% Readability */}
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full bg-primary-light px-4 py-1.5 shadow-[var(--shadow-sm)]">
-                <span className="h-2.5 w-2.5 rounded-full bg-secondary" />
-                <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-ink">
-                  {schoolInfo.motto}
-                </span>
-                <span className="text-ink/35">•</span>
-                <span className="text-xs font-semibold text-ink-secondary">
-                  Kabupaten Sukabumi
-                </span>
+              <div className="flex items-center gap-3">
+                <span className="h-2 w-2 rotate-45 bg-primary" />
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
+                  {schoolInfo.motto} / Sukabumi
+                </p>
+                <span className="hidden h-px w-14 bg-gradient-to-r from-primary/70 to-transparent sm:inline-block" />
               </div>
 
-              <h1 className="font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[64px]">
-                Menumbuhkan Generasi{' '}
-                <span className="inline-block rounded-[var(--radius-md)] bg-primary px-3 py-0.5 text-ink">
-                  Cerdas & Berkarakter
-                </span>{' '}
+              <h1 className="font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[54px] xl:text-[60px]">
+                Menumbuhkan{' '}
+                <span className="text-primary">Generasi Cerdas &amp; Berkarakter</span>{' '}
                 yang Berdaya Saing.
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg lg:text-[19px]">
+              <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
                 {schoolInfo.hero.subheadline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Button to="/akademik" variant="primary" size="lg" className="h-13 px-7 text-base">
-                  <span>Jelajahi Sekolah</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Button
                   to="/profil"
+                  variant="primary"
+                  size="lg"
+                  className="h-12 px-6 text-sm font-bold shadow-[var(--shadow-sm)]"
+                >
+                  <span>Tentang Kami</span>
+                </Button>
+                <Button
+                  to="/ppdb"
                   variant="outline"
                   size="lg"
-                  className="h-13 border-white bg-surface px-7 text-base text-ink hover:bg-primary-soft"
+                  className="h-12 border-white bg-white px-6 text-sm font-bold text-ink hover:bg-primary-soft"
                 >
-                  <span>Profil Sekolah</span>
+                  <span>SPMB / PPDB</span>
                 </Button>
               </div>
-            </motion.div>
 
-            {/* Right Sleek Editorial Identity Card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.12 }}
-              className="lg:col-span-5 lg:flex lg:justify-end"
-            >
-              <div className="w-full max-w-md rounded-3xl border border-white/60 bg-white/95 p-6 text-ink shadow-[0_20px_50px_rgba(16,24,18,0.28)] backdrop-blur-xl sm:p-7">
-                <div className="flex items-center gap-4 border-b border-line pb-5">
-                  <img
-                    src={schoolInfo.logoPath}
-                    alt={`Logo ${schoolInfo.name}`}
-                    className="h-16 w-16 rounded-2xl border border-line bg-white p-1 object-contain shadow-[var(--shadow-xs)]"
-                  />
-                  <div>
-                    <Badge variant="green" size="sm">
-                      Portal Resmi Sekolah
-                    </Badge>
-                    <h2 className="mt-1.5 font-display text-xl font-extrabold text-ink">
-                      {schoolInfo.name}
-                    </h2>
-                    <p className="mt-0.5 flex items-center gap-1.5 text-xs font-medium text-ink-secondary">
-                      <MapPin className="h-3.5 w-3.5 text-secondary" />
-                      {schoolInfo.locationShort}
-                    </p>
-                  </div>
+              {/* Minimalist Editorial Stat Strip */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-white/90">
+                <div>
+                  <p className="font-display text-lg font-extrabold text-primary">900+</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Peserta Didik
+                  </p>
                 </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-3.5">
-                  <Link
-                    to="/ppdb"
-                    className="group flex flex-col justify-between rounded-2xl border border-primary/50 bg-primary-soft p-4 transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-secondary">
-                      Penerimaan
-                    </span>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-extrabold text-ink">
-                        SPMB / PPDB
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-ink transition-transform group-hover:translate-x-0.5">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </Link>
-
-                  <Link
-                    to="/berita"
-                    className="group flex flex-col justify-between rounded-2xl border border-secondary/25 bg-secondary-light p-4 transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-sm)]"
-                  >
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-secondary-dark">
-                      Publikasi
-                    </span>
-                    <div className="mt-3 flex items-center justify-between gap-2">
-                      <span className="font-display text-sm font-extrabold text-ink">
-                        Berita Baru
-                      </span>
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-white transition-transform group-hover:translate-x-0.5">
-                        <ArrowRight className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </Link>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-white">Kurikulum</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Nasional &amp; Riset
+                  </p>
                 </div>
-
-                <div className="mt-4 flex items-center justify-between rounded-2xl bg-surface-muted px-4 py-2.5 text-xs text-ink-secondary">
-                  <span>Foto: Gedung Utama Sekolah</span>
-                  <Link to="/galeri" className="font-bold text-secondary-dark hover:underline">
-                    Galeri →
-                  </Link>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-secondary-light">Negeri</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Kab. Sukabumi
+                  </p>
                 </div>
               </div>
             </motion.div>
+
+            {/* Right Large Brand Ambassadors with 3D Architectural Editorial Stage */}
+            <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+              {/* 3D Isometric & Layered Architectural Composition (Anti-AI-Slop) */}
+              <div
+                className="pointer-events-none absolute bottom-0 left-1/2 h-[340px] w-[310px] -translate-x-1/2 [perspective:1100px] sm:h-[430px] sm:w-[410px] lg:left-auto lg:right-2 lg:translate-x-0 lg:h-[500px] lg:w-[470px]"
+                aria-hidden="true"
+              >
+                {/* 1. 3D Extruded Matte Forest-Slate Monolith Panel */}
+                <div
+                  className="absolute inset-x-6 bottom-0 top-10 rounded-tl-[40px] rounded-tr-2xl border border-white/15 border-b-[6px] border-r-[6px] border-b-[#0b120e] border-r-[#0b120e] bg-[#1a261f]"
+                  style={{ transform: 'rotateY(-10deg) rotateX(2deg)' }}
+                >
+                  {/* Crisp Diagonal Architectural Hatch */}
+                  <div
+                    className="absolute inset-0 rounded-tl-[39px] opacity-20"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(255,255,255,0.06) 14px, rgba(255,255,255,0.06) 15px)',
+                    }}
+                  />
+                </div>
+
+                {/* 2. Tactile 3D Sunlit Yellow Stepped Block (Visible Left Edge of Monolith) */}
+                <div className="absolute -left-5 top-16 h-24 w-16 rounded-2xl bg-primary shadow-[5px_5px_0px_#b38c00] sm:-left-7 sm:top-20 sm:h-28 sm:w-20">
+                  <div className="absolute inset-2 rounded-xl border border-[#14171a]/15" />
+                </div>
+
+                {/* 3. Tactile 3D Forest Green Stepped Plinth (Visible Right Edge of Monolith) */}
+                <div className="absolute -right-2 bottom-8 h-24 w-24 rounded-2xl bg-secondary shadow-[5px_5px_0px_#015c1f] sm:-right-3 sm:bottom-10 sm:h-28 sm:w-28" />
+              </div>
+
+              {/* Tightly Coupled Student Duo + Balanced 3D Education Assets (All z-30 & Unoccluded) */}
+              <div className="relative flex items-end justify-center">
+                {/* 1. Top-Left: Floating 3D Isometric Pencil */}
+                <motion.svg
+                  viewBox="0 0 96 96"
+                  animate={{ y: [0, 5, 0], rotate: [-8, -3, -8] }}
+                  transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+                  className="pointer-events-none absolute left-10 top-14 z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-14 sm:top-18 sm:block sm:h-14 sm:w-14"
+                  fill="none"
+                >
+                  <polygon points="66,14 82,30 75,37 59,21" fill="#F4F1E4" />
+                  <polygon points="59,21 75,37 70,42 54,26" fill="#019833" />
+                  <polygon points="54,26 70,42 36,76 20,60" fill="#FFCC00" />
+                  <polygon points="62,34 70,42 36,76 28,68" fill="#E0B000" />
+                  <polygon points="20,60 36,76 16,80" fill="#F4F1E4" />
+                  <polygon points="20,73 23,78 16,80" fill="#1a261f" />
+                </motion.svg>
+
+                {/* 2. Top-Center: Floating 3D Science Atom */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, -5, 0], rotate: [0, 8, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+                  className="pointer-events-none absolute left-[43%] top-2 z-30 hidden h-14 w-14 -translate-x-1/2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.32)] sm:top-4 sm:block sm:h-16 sm:w-16"
+                  fill="none"
+                >
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(30 50 50)" stroke="#F4F1E4" strokeWidth="3.5" />
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(-30 50 50)" stroke="#FFCC00" strokeWidth="3.5" />
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(90 50 50)" stroke="#019833" strokeWidth="3.5" />
+                  <circle cx="50" cy="50" r="7" fill="#FFCC00" />
+                  <circle cx="21" cy="34" r="3.5" fill="#F4F1E4" />
+                  <circle cx="79" cy="34" r="3.5" fill="#019833" />
+                  <circle cx="50" cy="84" r="3.5" fill="#FFCC00" />
+                </motion.svg>
+
+                {/* 3. Top-Right: Floating 3D Isometric Graduation Cap */}
+                <motion.svg
+                  viewBox="0 0 120 120"
+                  animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
+                  transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+                  className="pointer-events-none absolute right-2 top-3 z-30 h-16 w-16 drop-shadow-[0_12px_18px_rgba(0,0,0,0.38)] sm:right-4 sm:top-6 sm:h-20 sm:w-20"
+                  fill="none"
+                >
+                  <path d="M34 56 L60 70 L86 56 L86 73 C86 79 74 85 60 85 C46 85 34 79 34 73 Z" fill="#019833" />
+                  <path d="M34 56 L60 70 L60 85 C46 85 34 79 34 73 Z" fill="#017a29" />
+                  <polygon points="60,24 106,46 60,68 14,46" fill="#F4F1E4" />
+                  <polygon points="60,24 106,46 60,68" fill="#E6E1CE" />
+                  <polyline
+                    points="60,24 106,46 60,68 14,46 60,24"
+                    stroke="#14171a"
+                    strokeOpacity="0.22"
+                    strokeWidth="1.5"
+                  />
+                  <circle cx="60" cy="46" r="3.5" fill="#FFCC00" />
+                  <path d="M60 46 L88 58 L88 76" stroke="#FFCC00" strokeWidth="2.5" strokeLinecap="round" />
+                  <polygon points="84,76 92,76 94,88 82,88" fill="#FFCC00" />
+                </motion.svg>
+
+                {/* 4. Mid-Left: Floating 3D Set-Square Ruler */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, 5, 0], rotate: [-10, -5, -10] }}
+                  transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+                  className="pointer-events-none absolute left-3 top-[43%] z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-4 sm:block sm:h-14 sm:w-14"
+                  fill="none"
+                >
+                  <polygon points="18,16 86,84 18,84" fill="#F4F1E4" />
+                  <polygon points="18,16 24,22 24,84 18,84" fill="#D9D3BC" />
+                  <polygon points="32,46 56,70 32,70" fill="#1a261f" />
+                  <line x1="25" y1="36" x2="31" y2="36" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="48" x2="29" y2="48" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="60" x2="31" y2="60" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="72" x2="29" y2="72" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                </motion.svg>
+
+                {/* 5. Mid-Right: Floating 3D Isometric Globe (Moved Clear of Right Arm) */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
+                  className="pointer-events-none absolute -right-5 top-[36%] z-30 hidden h-14 w-14 drop-shadow-[0_12px_18px_rgba(0,0,0,0.36)] sm:-right-8 sm:block sm:h-16 sm:w-16"
+                  fill="none"
+                >
+                  <path d="M36 18 A32 32 0 0 1 66 78" stroke="#FFCC00" strokeWidth="3.5" strokeLinecap="round" />
+                  <circle cx="50" cy="48" r="24" fill="#019833" />
+                  <path d="M50 24 A24 24 0 0 1 50 72 Z" fill="#017a29" />
+                  <path d="M36 38 C42 34 48 39 45 45 C42 50 35 48 34 42 Z" fill="#F4F1E4" />
+                  <path d="M52 44 C60 40 66 47 62 55 C57 60 51 54 52 44 Z" fill="#F4F1E4" />
+                  <line x1="50" y1="72" x2="50" y2="82" stroke="#FFCC00" strokeWidth="4" />
+                  <polygon points="34,84 50,79 66,84 50,89" fill="#FFCC00" />
+                </motion.svg>
+
+                {/* 6. Bottom-Left: Floating 3D Isometric Stacked Books */}
+                <motion.svg
+                  viewBox="0 0 120 110"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+                  className="pointer-events-none absolute bottom-6 left-2 z-30 h-16 w-20 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:bottom-9 sm:left-4 sm:h-[72px] sm:w-[88px]"
+                  fill="none"
+                >
+                  <polygon points="18,68 62,48 104,66 60,86" fill="#019833" />
+                  <polygon points="18,68 60,86 60,97 18,79" fill="#016e24" />
+                  <polygon points="60,86 104,66 104,77 60,97" fill="#F4F1E4" />
+                  <polygon points="22,50 64,31 100,47 58,66" fill="#FFCC00" />
+                  <polygon points="22,50 58,66 58,76 22,60" fill="#D9AB00" />
+                  <polygon points="58,66 100,47 100,57 58,76" fill="#F4F1E4" />
+                  <polygon points="28,33 66,16 96,30 58,47" fill="#F4F1E4" />
+                  <polygon points="28,33 58,47 58,56 28,42" fill="#019833" />
+                  <polygon points="58,47 96,30 96,39 58,56" fill="#E6E1CE" />
+                </motion.svg>
+
+                {/* 7. Bottom-Right: Floating 3D Isometric Academic Trophy */}
+                <motion.svg
+                  viewBox="0 0 110 110"
+                  animate={{ y: [0, -5, 0], rotate: [2, -1, 2] }}
+                  transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
+                  className="pointer-events-none absolute -right-2 bottom-8 z-30 hidden h-16 w-16 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:-right-4 sm:bottom-10 sm:block sm:h-[72px] sm:w-[72px]"
+                  fill="none"
+                >
+                  <path d="M32 32 C18 32 18 52 34 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
+                  <path d="M78 32 C92 32 92 52 76 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
+                  <path d="M31 24 L79 24 L74 52 C72 62 64 67 55 67 C46 67 38 62 36 52 Z" fill="#FFCC00" />
+                  <path d="M55 24 L79 24 L74 52 C72 62 64 67 55 67 Z" fill="#E6B800" />
+                  <ellipse cx="55" cy="24" rx="24" ry="5" fill="#FFE066" />
+                  <rect x="50" y="66" width="10" height="12" fill="#D9AB00" />
+                  <polygon points="33,82 55,74 77,82 55,90" fill="#F4F1E4" />
+                  <polygon points="33,82 55,90 55,100 33,92" fill="#1a261f" />
+                  <polygon points="55,90 77,82 77,92 55,100" fill="#D9D3BC" />
+                </motion.svg>
+                {/* Left BA (Cowo) */}
+                <motion.img
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.12 }}
+                  src="/ba-cowo-nobg.webp"
+                  alt="Duta Pelajar Putra SMA Negeri 1 Parakansalak"
+                  className="relative z-10 -mr-10 h-[370px] w-auto select-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] sm:-mr-12 sm:h-[460px] lg:h-[540px] xl:h-[590px]"
+                />
+
+                {/* Right BA (Cewe) */}
+                <motion.img
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.2 }}
+                  src="/ba-cewe-nobg.webp"
+                  alt="Duta Pelajar Putri SMA Negeri 1 Parakansalak"
+                  className="relative z-20 -ml-4 h-[380px] w-auto select-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] sm:-ml-6 sm:h-[475px] lg:h-[555px] xl:h-[605px]"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -230,10 +367,9 @@ export function HomePage() {
                   Parakansalak.
                 </p>
               </div>
-              <div className="relative z-10 mt-7 flex items-center justify-between">
-                <span className="text-sm font-bold text-ink">Buka Profil</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-ink shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="h-4 w-4" />
+              <div className="relative z-10 mt-7">
+                <span className="inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-ink shadow-[var(--shadow-xs)] transition-colors group-hover:bg-primary">
+                  Buka Profil
                 </span>
               </div>
             </Link>
@@ -258,10 +394,9 @@ export function HomePage() {
                   Program pembelajaran Kurikulum Merdeka, fasilitas, dan kalender pendidikan.
                 </p>
               </div>
-              <div className="relative z-10 mt-7 flex items-center justify-between">
-                <span className="text-sm font-bold text-secondary-dark">Lihat Akademik</span>
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-secondary-dark shadow-[var(--shadow-xs)] transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="h-4 w-4" />
+              <div className="relative z-10 mt-7">
+                <span className="inline-flex items-center rounded-full bg-white px-4 py-2 text-xs font-bold text-secondary-dark shadow-[var(--shadow-xs)] transition-colors group-hover:bg-secondary group-hover:text-white">
+                  Lihat Akademik
                 </span>
               </div>
             </Link>
@@ -270,100 +405,85 @@ export function HomePage() {
             <div className="grid grid-cols-1 gap-5 md:col-span-3">
               <Link
                 to="/prestasi"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-primary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-ink">
-                    <Award className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                      03 • Apresiasi
-                    </span>
-                    <h3 className="font-display text-lg font-bold text-ink">Prestasi</h3>
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-light text-ink">
+                  <Award className="h-5 w-5" />
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-primary">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                    03 • Apresiasi
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                    Prestasi
+                  </h3>
+                </div>
               </Link>
 
               <Link
                 to="/berita"
-                className="group relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-md)]"
+                className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary hover:shadow-[var(--shadow-md)]"
               >
-                <div className="flex items-center gap-3.5">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-light text-secondary-dark">
-                    <Newspaper className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
-                      04 • Publikasi
-                    </span>
-                    <h3 className="font-display text-lg font-bold text-ink">Berita Sekolah</h3>
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary-light text-secondary-dark">
+                  <Newspaper className="h-5 w-5" />
                 </div>
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors group-hover:bg-secondary group-hover:text-white">
-                  <ArrowRight className="h-4 w-4" />
-                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">
+                    04 • Publikasi
+                  </span>
+                  <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                    Berita Sekolah
+                  </h3>
+                </div>
               </Link>
             </div>
 
             {/* Bottom Row: 05, 06, 07 */}
             <Link
               to="/ekstrakurikuler"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <Users className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Ekstrakurikuler</h3>
-                  <p className="text-xs text-ink-secondary">
-                    Pramuka, Paskibra, KIR, Seni & Olahraga
-                  </p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <Users className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Ekstrakurikuler
+                </h3>
+                <p className="text-xs text-ink-secondary">
+                  Pramuka, Paskibra, KIR, Seni & Olahraga
+                </p>
+              </div>
             </Link>
 
             <Link
               to="/galeri"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <Images className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Galeri Dokumentasi</h3>
-                  <p className="text-xs text-ink-secondary">Arsip visual kegiatan & fasilitas</p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <Images className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Galeri Dokumentasi
+                </h3>
+                <p className="text-xs text-ink-secondary">Arsip visual kegiatan & fasilitas</p>
+              </div>
             </Link>
 
             <Link
               to="/kontak"
-              className="group flex items-center justify-between rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
+              className="group flex items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-[var(--shadow-sm)] transition-all hover:-translate-y-0.5 hover:border-secondary/60 hover:shadow-[var(--shadow-md)] md:col-span-4"
             >
-              <div className="flex items-center gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
-                  <PhoneCall className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="font-display text-lg font-bold text-ink">Hubungi Kami</h3>
-                  <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
-                </div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-secondary-dark">
+                <PhoneCall className="h-5 w-5" />
               </div>
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface-muted text-ink-secondary transition-colors group-hover:bg-primary group-hover:text-ink">
-                <ArrowRight className="h-4 w-4" />
-              </span>
+              <div>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-secondary-dark">
+                  Hubungi Kami
+                </h3>
+                <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
+              </div>
             </Link>
           </div>
         </div>
@@ -452,7 +572,6 @@ export function HomePage() {
             <div className="pt-2">
               <Button to="/profil" variant="secondary" size="lg">
                 <span>Pelajari Profil Lengkap</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             </div>
           </div>
@@ -515,7 +634,6 @@ export function HomePage() {
             action={
               <Button to="/berita" variant="outline" size="md">
                 <span>Lihat Semua Berita</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -544,7 +662,6 @@ export function HomePage() {
             action={
               <Button to="/prestasi" variant="secondary" size="md">
                 <span>Semua Prestasi</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -567,7 +684,6 @@ export function HomePage() {
             action={
               <Button to="/galeri" variant="outline" size="md">
                 <span>Buka Galeri Lengkap</span>
-                <ArrowRight className="h-4 w-4" />
               </Button>
             }
           />
@@ -681,7 +797,6 @@ export function HomePage() {
               <div className="relative z-10 mt-8">
                 <Button to="/ppdb" variant="dark" size="lg" className="w-full">
                   <span>Lihat Informasi Lengkap SPMB / PPDB</span>
-                  <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
             </Card>

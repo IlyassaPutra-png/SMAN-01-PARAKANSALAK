@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Calendar, Clock } from 'lucide-react'
+import { Calendar, Clock } from 'lucide-react'
 import { Badge, Card, ImageContainer } from '@/components/ui'
 import { formatIndonesianDate } from '@/utils/date'
 import type { NewsArticle } from '@/types'
@@ -67,7 +67,6 @@ export function NewsCard({ article, variant = 'default', className }: NewsCardPr
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary transition-colors hover:text-secondary-dark"
             >
               <span>Baca Selengkapnya</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>
@@ -149,7 +148,6 @@ export function NewsCard({ article, variant = 'default', className }: NewsCardPr
             className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-secondary-dark"
           >
             <span>Baca</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>
