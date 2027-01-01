@@ -157,12 +157,12 @@ export function HomePage() {
               >
                 {/* 1. 3D Extruded Matte Forest-Slate Monolith Panel */}
                 <div
-                  className="absolute inset-x-4 bottom-0 top-8 rounded-tl-[40px] rounded-tr-xl border border-white/15 border-b-[6px] border-r-[6px] border-b-[#0b120e] border-r-[#0b120e] bg-[#1a261f]"
-                  style={{ transform: 'rotateY(-12deg) rotateX(3deg)' }}
+                  className="absolute inset-x-6 bottom-0 top-10 rounded-tl-[40px] rounded-tr-2xl border border-white/15 border-b-[6px] border-r-[6px] border-b-[#0b120e] border-r-[#0b120e] bg-[#1a261f]"
+                  style={{ transform: 'rotateY(-10deg) rotateX(2deg)' }}
                 >
                   {/* Crisp Diagonal Architectural Hatch */}
                   <div
-                    className="absolute inset-0 rounded-tl-[39px] opacity-25"
+                    className="absolute inset-0 rounded-tl-[39px] opacity-20"
                     style={{
                       backgroundImage:
                         'repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(255,255,255,0.06) 14px, rgba(255,255,255,0.06) 15px)',
@@ -170,26 +170,23 @@ export function HomePage() {
                   />
                 </div>
 
-                {/* 2. Tactile 3D Sunlit Yellow Stepped Block (Top-Left) */}
-                <div className="absolute -left-2 top-14 h-20 w-20 rounded-2xl bg-primary shadow-[6px_6px_0px_#b38c00] sm:h-24 sm:w-24">
+                {/* 2. Tactile 3D Sunlit Yellow Stepped Block (Visible Left Edge of Monolith) */}
+                <div className="absolute -left-5 top-16 h-24 w-16 rounded-2xl bg-primary shadow-[5px_5px_0px_#b38c00] sm:-left-7 sm:top-20 sm:h-28 sm:w-20">
                   <div className="absolute inset-2 rounded-xl border border-[#14171a]/15" />
                 </div>
 
-                {/* 3. Tactile 3D Forest Green Stepped Plinth (Bottom-Right) */}
-                <div className="absolute -right-1 bottom-10 h-28 w-24 rounded-2xl bg-secondary shadow-[6px_6px_0px_#015c1f] sm:h-36 sm:w-28" />
-
-                {/* 4. Clean Dot Matrix Accent */}
-                <DotMatrix className="absolute -left-5 bottom-24 hidden h-20 w-20 text-white/25 sm:block" />
+                {/* 3. Tactile 3D Forest Green Stepped Plinth (Visible Right Edge of Monolith) */}
+                <div className="absolute -right-2 bottom-8 h-24 w-24 rounded-2xl bg-secondary shadow-[5px_5px_0px_#015c1f] sm:-right-3 sm:bottom-10 sm:h-28 sm:w-28" />
               </div>
 
-              {/* Tightly Coupled Student Duo + Cohesive 3D Education Assets */}
+              {/* Tightly Coupled Student Duo + Balanced 3D Education Assets (All z-30 & Unoccluded) */}
               <div className="relative flex items-end justify-center">
-                {/* Top-Left: Floating 3D Isometric Pencil (Creativity & Learning) */}
+                {/* 1. Top-Left: Floating 3D Isometric Pencil */}
                 <motion.svg
                   viewBox="0 0 96 96"
-                  animate={{ y: [0, 6, 0], rotate: [-8, -3, -8] }}
+                  animate={{ y: [0, 5, 0], rotate: [-8, -3, -8] }}
                   transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                  className="pointer-events-none absolute left-1 top-10 z-20 hidden h-14 w-14 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-3 sm:top-14 sm:block sm:h-16 sm:w-16"
+                  className="pointer-events-none absolute left-10 top-14 z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-14 sm:top-18 sm:block sm:h-14 sm:w-14"
                   fill="none"
                 >
                   <polygon points="66,14 82,30 75,37 59,21" fill="#F4F1E4" />
@@ -200,12 +197,29 @@ export function HomePage() {
                   <polygon points="20,73 23,78 16,80" fill="#1a261f" />
                 </motion.svg>
 
-                {/* Top-Right: Floating 3D Isometric Graduation Cap (Academic Excellence) */}
+                {/* 2. Top-Center: Floating 3D Science Atom */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, -5, 0], rotate: [0, 8, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
+                  className="pointer-events-none absolute left-[43%] top-2 z-30 hidden h-14 w-14 -translate-x-1/2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.32)] sm:top-4 sm:block sm:h-16 sm:w-16"
+                  fill="none"
+                >
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(30 50 50)" stroke="#F4F1E4" strokeWidth="3.5" />
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(-30 50 50)" stroke="#FFCC00" strokeWidth="3.5" />
+                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(90 50 50)" stroke="#019833" strokeWidth="3.5" />
+                  <circle cx="50" cy="50" r="7" fill="#FFCC00" />
+                  <circle cx="21" cy="34" r="3.5" fill="#F4F1E4" />
+                  <circle cx="79" cy="34" r="3.5" fill="#019833" />
+                  <circle cx="50" cy="84" r="3.5" fill="#FFCC00" />
+                </motion.svg>
+
+                {/* 3. Top-Right: Floating 3D Isometric Graduation Cap */}
                 <motion.svg
                   viewBox="0 0 120 120"
-                  animate={{ y: [0, -7, 0], rotate: [0, 2.5, 0] }}
+                  animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
                   transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="pointer-events-none absolute right-0 top-2 z-20 h-16 w-16 drop-shadow-[0_12px_18px_rgba(0,0,0,0.38)] sm:right-2 sm:top-6 sm:h-24 sm:w-24"
+                  className="pointer-events-none absolute right-2 top-3 z-30 h-16 w-16 drop-shadow-[0_12px_18px_rgba(0,0,0,0.38)] sm:right-4 sm:top-6 sm:h-20 sm:w-20"
                   fill="none"
                 >
                   <path d="M34 56 L60 70 L86 56 L86 73 C86 79 74 85 60 85 C46 85 34 79 34 73 Z" fill="#019833" />
@@ -223,12 +237,46 @@ export function HomePage() {
                   <polygon points="84,76 92,76 94,88 82,88" fill="#FFCC00" />
                 </motion.svg>
 
-                {/* Bottom-Left: Floating 3D Isometric Stacked Books (Close to Student) */}
+                {/* 4. Mid-Left: Floating 3D Set-Square Ruler */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, 5, 0], rotate: [-10, -5, -10] }}
+                  transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+                  className="pointer-events-none absolute left-3 top-[43%] z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-4 sm:block sm:h-14 sm:w-14"
+                  fill="none"
+                >
+                  <polygon points="18,16 86,84 18,84" fill="#F4F1E4" />
+                  <polygon points="18,16 24,22 24,84 18,84" fill="#D9D3BC" />
+                  <polygon points="32,46 56,70 32,70" fill="#1a261f" />
+                  <line x1="25" y1="36" x2="31" y2="36" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="48" x2="29" y2="48" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="60" x2="31" y2="60" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                  <line x1="25" y1="72" x2="29" y2="72" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                </motion.svg>
+
+                {/* 5. Mid-Right: Floating 3D Isometric Globe (Moved Clear of Right Arm) */}
+                <motion.svg
+                  viewBox="0 0 100 100"
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
+                  className="pointer-events-none absolute -right-5 top-[36%] z-30 hidden h-14 w-14 drop-shadow-[0_12px_18px_rgba(0,0,0,0.36)] sm:-right-8 sm:block sm:h-16 sm:w-16"
+                  fill="none"
+                >
+                  <path d="M36 18 A32 32 0 0 1 66 78" stroke="#FFCC00" strokeWidth="3.5" strokeLinecap="round" />
+                  <circle cx="50" cy="48" r="24" fill="#019833" />
+                  <path d="M50 24 A24 24 0 0 1 50 72 Z" fill="#017a29" />
+                  <path d="M36 38 C42 34 48 39 45 45 C42 50 35 48 34 42 Z" fill="#F4F1E4" />
+                  <path d="M52 44 C60 40 66 47 62 55 C57 60 51 54 52 44 Z" fill="#F4F1E4" />
+                  <line x1="50" y1="72" x2="50" y2="82" stroke="#FFCC00" strokeWidth="4" />
+                  <polygon points="34,84 50,79 66,84 50,89" fill="#FFCC00" />
+                </motion.svg>
+
+                {/* 6. Bottom-Left: Floating 3D Isometric Stacked Books */}
                 <motion.svg
                   viewBox="0 0 120 110"
-                  animate={{ y: [0, -6, 0] }}
+                  animate={{ y: [0, -5, 0] }}
                   transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-                  className="pointer-events-none absolute bottom-6 left-0 z-30 h-16 w-20 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:bottom-10 sm:left-2 sm:h-20 sm:w-24"
+                  className="pointer-events-none absolute bottom-6 left-2 z-30 h-16 w-20 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:bottom-9 sm:left-4 sm:h-[72px] sm:w-[88px]"
                   fill="none"
                 >
                   <polygon points="18,68 62,48 104,66 60,86" fill="#019833" />
@@ -242,27 +290,23 @@ export function HomePage() {
                   <polygon points="58,47 96,30 96,39 58,56" fill="#E6E1CE" />
                 </motion.svg>
 
-                {/* Bottom-Right: Floating 3D Isometric Academic Trophy (Achievement) */}
+                {/* 7. Bottom-Right: Floating 3D Isometric Academic Trophy */}
                 <motion.svg
                   viewBox="0 0 110 110"
                   animate={{ y: [0, -5, 0], rotate: [2, -1, 2] }}
                   transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                  className="pointer-events-none absolute bottom-14 right-0 z-30 hidden h-16 w-16 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:bottom-24 sm:right-1 sm:block sm:h-20 sm:w-20"
+                  className="pointer-events-none absolute -right-2 bottom-8 z-30 hidden h-16 w-16 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:-right-4 sm:bottom-10 sm:block sm:h-[72px] sm:w-[72px]"
                   fill="none"
                 >
-                  {/* Trophy Handles */}
                   <path d="M32 32 C18 32 18 52 34 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
                   <path d="M78 32 C92 32 92 52 76 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
-                  {/* Trophy Cup */}
                   <path d="M31 24 L79 24 L74 52 C72 62 64 67 55 67 C46 67 38 62 36 52 Z" fill="#FFCC00" />
                   <path d="M55 24 L79 24 L74 52 C72 62 64 67 55 67 Z" fill="#E6B800" />
                   <ellipse cx="55" cy="24" rx="24" ry="5" fill="#FFE066" />
-                  {/* Stem */}
                   <rect x="50" y="66" width="10" height="12" fill="#D9AB00" />
-                  {/* 3D Isometric Pedestal Base */}
-                  <polygon points="33,82 55,74 77,82 55,90" fill="#019833" />
-                  <polygon points="33,82 55,90 55,100 33,92" fill="#016e24" />
-                  <polygon points="55,90 77,82 77,92 55,100" fill="#F4F1E4" />
+                  <polygon points="33,82 55,74 77,82 55,90" fill="#F4F1E4" />
+                  <polygon points="33,82 55,90 55,100 33,92" fill="#1a261f" />
+                  <polygon points="55,90 77,82 77,92 55,100" fill="#D9D3BC" />
                 </motion.svg>
                 {/* Left BA (Cowo) */}
                 <motion.img
