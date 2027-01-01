@@ -43,8 +43,8 @@ export function HomePage() {
 
   return (
     <div>
-      {/* C. Dark Charcoal & Slate Editorial Hero with Antimainstream Geometric Shapes & Brand Ambassadors */}
-      <section className="relative flex min-h-[650px] lg:min-h-[720px] items-end overflow-hidden border-b border-line bg-[#14171a] pt-28 sm:pt-32">
+      {/* C. Dark Charcoal & Slate Editorial Hero with 3D Architectural Shapes & Brand Ambassadors */}
+      <section className="relative flex min-h-[640px] lg:min-h-[700px] items-end overflow-hidden border-b border-line bg-[#14171a] pt-24 sm:pt-28">
         {/* Authentic Campus Building Background (Softly Blurred) */}
         <img
           src="/bg-sman.webp"
@@ -148,21 +148,77 @@ export function HomePage() {
               </div>
             </motion.div>
 
-            {/* Right Large Brand Ambassadors with Crisp Offset Geometric Frame */}
+            {/* Right Large Brand Ambassadors with 3D Architectural Editorial Stage */}
             <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
-              {/* Antimainstream Offset Geometric Architectural Frame Behind Duo */}
+              {/* 3D Isometric & Layered Architectural Composition (Anti-AI-Slop) */}
               <div
-                className="pointer-events-none absolute bottom-0 left-1/2 h-[330px] w-[300px] -translate-x-1/2 sm:h-[420px] sm:w-[400px] lg:left-auto lg:right-4 lg:translate-x-0 lg:h-[490px] lg:w-[460px]"
+                className="pointer-events-none absolute bottom-0 left-1/2 h-[340px] w-[310px] -translate-x-1/2 [perspective:1100px] sm:h-[430px] sm:w-[410px] lg:left-auto lg:right-2 lg:translate-x-0 lg:h-[500px] lg:w-[470px]"
                 aria-hidden="true"
               >
-                {/* Tilted Dark-Glass Backing Plate */}
-                <div className="absolute inset-0 -rotate-3 rounded-t-[44px] border border-white/15 bg-white/[0.04] backdrop-blur-[2px]" />
-                {/* Sharp Yellow Corner Accent */}
-                <div className="absolute -left-2 top-10 h-24 w-1.5 rounded-full bg-primary shadow-[0_0_16px_rgba(255,204,0,0.45)]" />
-                {/* Sharp Green Corner Accent */}
-                <div className="absolute -right-2 top-24 h-20 w-1.5 rounded-full bg-secondary shadow-[0_0_16px_rgba(1,152,51,0.45)]" />
-                {/* Clean Dot Matrix at Top-Right */}
-                <DotMatrix className="absolute -right-6 -top-8 h-24 w-24 text-white/30" />
+                {/* 1. 3D Extruded Matte Forest-Slate Monolith Panel */}
+                <div
+                  className="absolute inset-x-4 bottom-0 top-8 rounded-tl-[40px] rounded-tr-xl border border-white/15 border-b-[6px] border-r-[6px] border-b-[#0b120e] border-r-[#0b120e] bg-[#1a261f]"
+                  style={{ transform: 'rotateY(-12deg) rotateX(3deg)' }}
+                >
+                  {/* Crisp Diagonal Architectural Hatch */}
+                  <div
+                    className="absolute inset-0 rounded-tl-[39px] opacity-25"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(-45deg, transparent, transparent 14px, rgba(255,255,255,0.06) 14px, rgba(255,255,255,0.06) 15px)',
+                    }}
+                  />
+                </div>
+
+                {/* 2. Tactile 3D Sunlit Yellow Stepped Block (Top-Left) */}
+                <div className="absolute -left-2 top-14 h-20 w-20 rounded-2xl bg-primary shadow-[6px_6px_0px_#b38c00] sm:h-24 sm:w-24">
+                  <div className="absolute inset-2 rounded-xl border border-[#14171a]/15" />
+                </div>
+
+                {/* 3. Tactile 3D Forest Green Stepped Plinth (Bottom-Right) */}
+                <div className="absolute -right-1 bottom-10 h-28 w-24 rounded-2xl bg-secondary shadow-[6px_6px_0px_#015c1f] sm:h-36 sm:w-28" />
+
+                {/* 4. Isometric 3D Solid-Face Geometric Prism SVG (Top-Right) */}
+                <motion.svg
+                  viewBox="0 0 120 120"
+                  animate={{ y: [0, -7, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute -right-4 -top-4 h-20 w-20 drop-shadow-[0_12px_20px_rgba(0,0,0,0.35)] sm:h-24 sm:w-24"
+                  fill="none"
+                >
+                  {/* Top face (Sunlit Yellow) */}
+                  <polygon points="60,12 102,36 60,60 18,36" fill="#FFCC00" />
+                  {/* Left face (Warm Ivory) */}
+                  <polygon points="18,36 60,60 60,104 18,80" fill="#F4F1E4" />
+                  {/* Right face (Forest Green) */}
+                  <polygon points="102,36 60,60 60,104 102,80" fill="#019833" />
+                  {/* Crisp architectural edge lines */}
+                  <polyline
+                    points="60,12 102,36 102,80 60,104 18,80 18,36 60,12"
+                    stroke="#14171a"
+                    strokeOpacity="0.25"
+                    strokeWidth="1.5"
+                  />
+                  <line x1="60" y1="60" x2="60" y2="104" stroke="#14171a" strokeOpacity="0.2" strokeWidth="1.5" />
+                  <line x1="18" y1="36" x2="60" y2="60" stroke="#14171a" strokeOpacity="0.2" strokeWidth="1.5" />
+                  <line x1="102" y1="36" x2="60" y2="60" stroke="#14171a" strokeOpacity="0.2" strokeWidth="1.5" />
+                </motion.svg>
+
+                {/* 5. Clean Dot Matrix Accent */}
+                <DotMatrix className="absolute -left-5 bottom-24 hidden h-20 w-20 text-white/25 sm:block" />
+              </div>
+
+              {/* Tactile Editorial School Plaque (Bottom-Left Foreground Accent) */}
+              <div className="pointer-events-none absolute bottom-6 left-0 z-30 hidden rounded-xl border border-[#14171a]/10 bg-[#fdfcf7] px-3.5 py-2.5 text-ink shadow-[4px_4px_0px_#FFCC00] sm:block lg:-left-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-secondary" />
+                  <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink">
+                    SMANSA PARAKANSALAK
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[10px] font-medium text-ink-secondary">
+                  {schoolInfo.motto}
+                </p>
               </div>
 
               <div className="relative flex items-end justify-center">

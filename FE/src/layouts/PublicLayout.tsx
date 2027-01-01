@@ -106,32 +106,32 @@ export function PublicLayout() {
       </a>
 
       {/* Floating Translucent Pill Navbar */}
-      <header className="fixed inset-x-0 top-4 z-50 px-4 sm:top-5 sm:px-8 lg:px-12">
+      <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-4 sm:px-8 lg:px-12">
         <div
           className={cn(
-            'mx-auto flex h-[62px] max-w-[1240px] items-center justify-between gap-4 rounded-full border px-2.5 transition-all duration-300 sm:h-[66px] sm:px-3.5',
+            'mx-auto flex h-[50px] max-w-[1080px] items-center justify-between gap-3 rounded-full border px-2 transition-all duration-300 sm:h-[52px] sm:px-2.5',
             isScrolled
-              ? 'border-white/55 bg-white/65 shadow-[0_16px_42px_rgba(16,24,18,0.18)] backdrop-blur-2xl'
-              : 'border-white/75 bg-white/88 shadow-[0_14px_38px_rgba(16,24,18,0.16)] backdrop-blur-xl',
+              ? 'border-white/55 bg-white/70 shadow-[0_14px_34px_rgba(16,24,18,0.16)] backdrop-blur-2xl'
+              : 'border-white/80 bg-white/90 shadow-[0_12px_30px_rgba(16,24,18,0.14)] backdrop-blur-xl',
           )}
         >
           {/* Left Logo Pill */}
           <Link
             to="/"
-            className="group flex shrink-0 items-center gap-2.5 rounded-full border border-line/70 bg-white/95 py-1.5 pl-2 pr-4 shadow-[var(--shadow-xs)] transition-all hover:border-primary"
+            className="group flex shrink-0 items-center gap-2 rounded-full border border-line/70 bg-white/95 py-1 pl-1.5 pr-3 shadow-[var(--shadow-xs)] transition-all hover:border-primary"
           >
             <img
               src={schoolInfo.logoPath}
               alt={`Logo ${schoolInfo.name}`}
-              className="h-9 w-9 rounded-full border border-line/60 bg-white object-contain p-0.5 transition-transform group-hover:scale-105"
+              className="h-7 w-7 rounded-full border border-line/60 bg-white object-contain p-0.5 transition-transform group-hover:scale-105"
             />
-            <span className="font-display text-sm font-extrabold tracking-tight text-ink sm:text-[15px]">
+            <span className="font-display text-xs font-extrabold tracking-tight text-ink sm:text-[13px]">
               {schoolInfo.shortName}
             </span>
           </Link>
 
           {/* Center Desktop Navigation */}
-          <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
+          <nav aria-label="Navigasi utama" className="hidden items-center gap-0.5 lg:flex">
             {navItems.map((item) => {
               if (item.children) {
                 return (
@@ -141,7 +141,7 @@ export function PublicLayout() {
                       onClick={() => setDropdownOpen((prev) => !prev)}
                       aria-expanded={dropdownOpen}
                       className={cn(
-                        'inline-flex items-center gap-1 px-3.5 py-2 text-sm transition-colors cursor-pointer',
+                        'inline-flex items-center gap-1 px-2.5 py-1.5 text-[13px] transition-colors cursor-pointer',
                         isAcademicActive
                           ? 'border-b-2 border-secondary font-semibold text-ink'
                           : 'font-medium text-ink-secondary hover:text-ink',
@@ -150,14 +150,14 @@ export function PublicLayout() {
                       <span>{item.label}</span>
                       <ChevronDown
                         className={cn(
-                          'h-4 w-4 transition-transform duration-150',
+                          'h-3.5 w-3.5 transition-transform duration-150',
                           dropdownOpen && 'rotate-180',
                         )}
                       />
                     </button>
 
                     {dropdownOpen && (
-                      <div className="absolute left-0 top-full mt-3 w-72 rounded-2xl border border-line bg-surface/98 p-2 shadow-[var(--shadow-lg)] backdrop-blur-xl">
+                      <div className="absolute left-0 top-full mt-2.5 w-64 rounded-2xl border border-line bg-surface/98 p-1.5 shadow-[var(--shadow-lg)] backdrop-blur-xl">
                         {item.children.map((child) => (
                           <NavLink
                             key={child.to}
@@ -195,7 +195,7 @@ export function PublicLayout() {
                   end={item.to === '/'}
                   className={({ isActive }) =>
                     cn(
-                      'px-3.5 py-2 text-sm transition-colors',
+                      'px-2.5 py-1.5 text-[13px] transition-colors',
                       isActive
                         ? 'border-b-2 border-secondary font-semibold text-ink'
                         : 'font-medium text-ink-secondary hover:text-ink',
@@ -209,12 +209,12 @@ export function PublicLayout() {
           </nav>
 
           {/* Right Pill CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <Button
               to="/ppdb"
               variant="secondary"
               size="sm"
-              className="hidden rounded-full px-5 h-10 text-sm font-semibold sm:inline-flex"
+              className="hidden h-8 rounded-full px-4 text-xs font-semibold sm:inline-flex"
             >
               <span>SPMB / PPDB</span>
             </Button>
@@ -224,16 +224,16 @@ export function PublicLayout() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi'}
               aria-expanded={mobileOpen}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface-muted lg:hidden cursor-pointer"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface-muted lg:hidden cursor-pointer"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Floating Drawer */}
         {mobileOpen && (
-          <div className="mx-auto mt-2.5 max-w-[1380px] rounded-2xl border border-line bg-surface/95 p-4 shadow-[var(--shadow-lg)] backdrop-blur-xl lg:hidden">
+          <div className="mx-auto mt-2 max-w-[1080px] rounded-2xl border border-line bg-surface/95 p-3.5 shadow-[var(--shadow-lg)] backdrop-blur-xl lg:hidden">
             <nav aria-label="Navigasi seluler" className="flex flex-col gap-1">
               {navItems.map((item) => {
                 if (item.children) {
