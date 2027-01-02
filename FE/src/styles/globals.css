@@ -134,3 +134,58 @@
   font-style: italic;
   color: var(--color-text-primary);
 }
+
+/* Hero Portrait Orbiting Assets (behind human cutouts) */
+.hero-orbit {
+  --orbit-rx: 49%;
+  --orbit-ry: 41%;
+  --orbit-cy: 45%;
+  --orbit-duration: 30s;
+}
+
+.hero-orbit-track {
+  rx: var(--orbit-rx);
+  ry: var(--orbit-ry);
+}
+
+.hero-orbit-object {
+  offset-path: ellipse(var(--orbit-rx) var(--orbit-ry) at 50% var(--orbit-cy));
+  offset-anchor: center;
+  offset-distance: var(--orbit-start, 0%);
+  offset-rotate: 0deg;
+}
+
+@keyframes hero-orbit-flight {
+  0% {
+    offset-distance: var(--orbit-start, 0%);
+  }
+  to {
+    offset-distance: calc(var(--orbit-start, 0%) + 100%);
+  }
+}
+
+@keyframes hero-orbit-tumble {
+  0%,
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+  25% {
+    rotate: -10deg;
+    scale: 0.88;
+  }
+  65% {
+    rotate: 10deg;
+    scale: 1.06;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-orbit .hero-orbit-object {
+    animation: hero-orbit-flight var(--orbit-duration) linear infinite;
+  }
+
+  .hero-orbit .hero-orbit-object > svg {
+    animation: hero-orbit-tumble var(--orbit-duration) ease-in-out infinite;
+  }
+}

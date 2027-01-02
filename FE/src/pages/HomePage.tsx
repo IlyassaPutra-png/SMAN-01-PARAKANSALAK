@@ -179,135 +179,179 @@ export function HomePage() {
                 <div className="absolute -right-2 bottom-8 h-24 w-24 rounded-2xl bg-secondary shadow-[5px_5px_0px_#015c1f] sm:-right-3 sm:bottom-10 sm:h-28 sm:w-28" />
               </div>
 
-              {/* Tightly Coupled Student Duo + Balanced 3D Education Assets (All z-30 & Unoccluded) */}
+              {/* Tightly Coupled Student Duo + Orbiting 3D Education Assets Behind Humans */}
               <div className="relative flex items-end justify-center">
-                {/* 1. Top-Left: Floating 3D Isometric Pencil */}
-                <motion.svg
-                  viewBox="0 0 96 96"
-                  animate={{ y: [0, 5, 0], rotate: [-8, -3, -8] }}
-                  transition={{ duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
-                  className="pointer-events-none absolute left-10 top-14 z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-14 sm:top-18 sm:block sm:h-14 sm:w-14"
-                  fill="none"
+                {/* Orbiting Assets Layer (z-[5] sits in front of backdrop monolith, behind BA cutouts z-10/z-20) */}
+                <div
+                  className="hero-orbit pointer-events-none absolute inset-0 z-[5]"
+                  aria-hidden="true"
                 >
-                  <polygon points="66,14 82,30 75,37 59,21" fill="#F4F1E4" />
-                  <polygon points="59,21 75,37 70,42 54,26" fill="#019833" />
-                  <polygon points="54,26 70,42 36,76 20,60" fill="#FFCC00" />
-                  <polygon points="62,34 70,42 36,76 28,68" fill="#E0B000" />
-                  <polygon points="20,60 36,76 16,80" fill="#F4F1E4" />
-                  <polygon points="20,73 23,78 16,80" fill="#1a261f" />
-                </motion.svg>
+                  {/* Subtle Dashed Elliptical Orbit Track */}
+                  <svg
+                    viewBox="0 0 520 590"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 h-full w-full"
+                  >
+                    <ellipse
+                      className="hero-orbit-track"
+                      cx="50%"
+                      cy="45%"
+                      fill="none"
+                      stroke="rgba(255, 255, 255, 0.22)"
+                      strokeWidth="1.25"
+                      strokeDasharray="3 7"
+                    />
+                  </svg>
 
-                {/* 2. Top-Center: Floating 3D Science Atom */}
-                <motion.svg
-                  viewBox="0 0 100 100"
-                  animate={{ y: [0, -5, 0], rotate: [0, 8, 0] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 0.3 }}
-                  className="pointer-events-none absolute left-[43%] top-2 z-30 hidden h-14 w-14 -translate-x-1/2 drop-shadow-[0_10px_16px_rgba(0,0,0,0.32)] sm:top-4 sm:block sm:h-16 sm:w-16"
-                  fill="none"
-                >
-                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(30 50 50)" stroke="#F4F1E4" strokeWidth="3.5" />
-                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(-30 50 50)" stroke="#FFCC00" strokeWidth="3.5" />
-                  <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(90 50 50)" stroke="#019833" strokeWidth="3.5" />
-                  <circle cx="50" cy="50" r="7" fill="#FFCC00" />
-                  <circle cx="21" cy="34" r="3.5" fill="#F4F1E4" />
-                  <circle cx="79" cy="34" r="3.5" fill="#019833" />
-                  <circle cx="50" cy="84" r="3.5" fill="#FFCC00" />
-                </motion.svg>
+                  {/* 1. Floating 3D Isometric Pencil */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '0%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 96 96"
+                      className="block h-full w-full drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)]"
+                      fill="none"
+                    >
+                      <polygon points="66,14 82,30 75,37 59,21" fill="#F4F1E4" />
+                      <polygon points="59,21 75,37 70,42 54,26" fill="#019833" />
+                      <polygon points="54,26 70,42 36,76 20,60" fill="#FFCC00" />
+                      <polygon points="62,34 70,42 36,76 28,68" fill="#E0B000" />
+                      <polygon points="20,60 36,76 16,80" fill="#F4F1E4" />
+                      <polygon points="20,73 23,78 16,80" fill="#1a261f" />
+                    </svg>
+                  </span>
 
-                {/* 3. Top-Right: Floating 3D Isometric Graduation Cap */}
-                <motion.svg
-                  viewBox="0 0 120 120"
-                  animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
-                  transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
-                  className="pointer-events-none absolute right-2 top-3 z-30 h-16 w-16 drop-shadow-[0_12px_18px_rgba(0,0,0,0.38)] sm:right-4 sm:top-6 sm:h-20 sm:w-20"
-                  fill="none"
-                >
-                  <path d="M34 56 L60 70 L86 56 L86 73 C86 79 74 85 60 85 C46 85 34 79 34 73 Z" fill="#019833" />
-                  <path d="M34 56 L60 70 L60 85 C46 85 34 79 34 73 Z" fill="#017a29" />
-                  <polygon points="60,24 106,46 60,68 14,46" fill="#F4F1E4" />
-                  <polygon points="60,24 106,46 60,68" fill="#E6E1CE" />
-                  <polyline
-                    points="60,24 106,46 60,68 14,46 60,24"
-                    stroke="#14171a"
-                    strokeOpacity="0.22"
-                    strokeWidth="1.5"
-                  />
-                  <circle cx="60" cy="46" r="3.5" fill="#FFCC00" />
-                  <path d="M60 46 L88 58 L88 76" stroke="#FFCC00" strokeWidth="2.5" strokeLinecap="round" />
-                  <polygon points="84,76 92,76 94,88 82,88" fill="#FFCC00" />
-                </motion.svg>
+                  {/* 2. Floating 3D Science Atom */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '14.2857%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="block h-full w-full drop-shadow-[0_10px_16px_rgba(0,0,0,0.32)]"
+                      fill="none"
+                    >
+                      <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(30 50 50)" stroke="#F4F1E4" strokeWidth="3.5" />
+                      <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(-30 50 50)" stroke="#FFCC00" strokeWidth="3.5" />
+                      <ellipse cx="50" cy="50" rx="34" ry="13" transform="rotate(90 50 50)" stroke="#019833" strokeWidth="3.5" />
+                      <circle cx="50" cy="50" r="7" fill="#FFCC00" />
+                      <circle cx="21" cy="34" r="3.5" fill="#F4F1E4" />
+                      <circle cx="79" cy="34" r="3.5" fill="#019833" />
+                      <circle cx="50" cy="84" r="3.5" fill="#FFCC00" />
+                    </svg>
+                  </span>
 
-                {/* 4. Mid-Left: Floating 3D Set-Square Ruler */}
-                <motion.svg
-                  viewBox="0 0 100 100"
-                  animate={{ y: [0, 5, 0], rotate: [-10, -5, -10] }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  className="pointer-events-none absolute left-3 top-[43%] z-30 hidden h-13 w-13 drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)] sm:left-4 sm:block sm:h-14 sm:w-14"
-                  fill="none"
-                >
-                  <polygon points="18,16 86,84 18,84" fill="#F4F1E4" />
-                  <polygon points="18,16 24,22 24,84 18,84" fill="#D9D3BC" />
-                  <polygon points="32,46 56,70 32,70" fill="#1a261f" />
-                  <line x1="25" y1="36" x2="31" y2="36" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="25" y1="48" x2="29" y2="48" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="25" y1="60" x2="31" y2="60" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
-                  <line x1="25" y1="72" x2="29" y2="72" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
-                </motion.svg>
+                  {/* 3. Floating 3D Isometric Graduation Cap */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '28.5714%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 120 120"
+                      className="block h-full w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.38)]"
+                      fill="none"
+                    >
+                      <path d="M34 56 L60 70 L86 56 L86 73 C86 79 74 85 60 85 C46 85 34 79 34 73 Z" fill="#019833" />
+                      <path d="M34 56 L60 70 L60 85 C46 85 34 79 34 73 Z" fill="#017a29" />
+                      <polygon points="60,24 106,46 60,68 14,46" fill="#F4F1E4" />
+                      <polygon points="60,24 106,46 60,68" fill="#E6E1CE" />
+                      <polyline
+                        points="60,24 106,46 60,68 14,46 60,24"
+                        stroke="#14171a"
+                        strokeOpacity="0.22"
+                        strokeWidth="1.5"
+                      />
+                      <circle cx="60" cy="46" r="3.5" fill="#FFCC00" />
+                      <path d="M60 46 L88 58 L88 76" stroke="#FFCC00" strokeWidth="2.5" strokeLinecap="round" />
+                      <polygon points="84,76 92,76 94,88 82,88" fill="#FFCC00" />
+                    </svg>
+                  </span>
 
-                {/* 5. Mid-Right: Floating 3D Isometric Globe (Moved Clear of Right Arm) */}
-                <motion.svg
-                  viewBox="0 0 100 100"
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{ duration: 5.8, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-                  className="pointer-events-none absolute -right-5 top-[36%] z-30 hidden h-14 w-14 drop-shadow-[0_12px_18px_rgba(0,0,0,0.36)] sm:-right-8 sm:block sm:h-16 sm:w-16"
-                  fill="none"
-                >
-                  <path d="M36 18 A32 32 0 0 1 66 78" stroke="#FFCC00" strokeWidth="3.5" strokeLinecap="round" />
-                  <circle cx="50" cy="48" r="24" fill="#019833" />
-                  <path d="M50 24 A24 24 0 0 1 50 72 Z" fill="#017a29" />
-                  <path d="M36 38 C42 34 48 39 45 45 C42 50 35 48 34 42 Z" fill="#F4F1E4" />
-                  <path d="M52 44 C60 40 66 47 62 55 C57 60 51 54 52 44 Z" fill="#F4F1E4" />
-                  <line x1="50" y1="72" x2="50" y2="82" stroke="#FFCC00" strokeWidth="4" />
-                  <polygon points="34,84 50,79 66,84 50,89" fill="#FFCC00" />
-                </motion.svg>
+                  {/* 4. Floating 3D Set-Square Ruler */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '42.8571%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="block h-full w-full drop-shadow-[0_10px_16px_rgba(0,0,0,0.34)]"
+                      fill="none"
+                    >
+                      <polygon points="18,16 86,84 18,84" fill="#F4F1E4" />
+                      <polygon points="18,16 24,22 24,84 18,84" fill="#D9D3BC" />
+                      <polygon points="32,46 56,70 32,70" fill="#1a261f" />
+                      <line x1="25" y1="36" x2="31" y2="36" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                      <line x1="25" y1="48" x2="29" y2="48" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                      <line x1="25" y1="60" x2="31" y2="60" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                      <line x1="25" y1="72" x2="29" y2="72" stroke="#019833" strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </span>
 
-                {/* 6. Bottom-Left: Floating 3D Isometric Stacked Books */}
-                <motion.svg
-                  viewBox="0 0 120 110"
-                  animate={{ y: [0, -5, 0] }}
-                  transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
-                  className="pointer-events-none absolute bottom-6 left-2 z-30 h-16 w-20 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:bottom-9 sm:left-4 sm:h-[72px] sm:w-[88px]"
-                  fill="none"
-                >
-                  <polygon points="18,68 62,48 104,66 60,86" fill="#019833" />
-                  <polygon points="18,68 60,86 60,97 18,79" fill="#016e24" />
-                  <polygon points="60,86 104,66 104,77 60,97" fill="#F4F1E4" />
-                  <polygon points="22,50 64,31 100,47 58,66" fill="#FFCC00" />
-                  <polygon points="22,50 58,66 58,76 22,60" fill="#D9AB00" />
-                  <polygon points="58,66 100,47 100,57 58,76" fill="#F4F1E4" />
-                  <polygon points="28,33 66,16 96,30 58,47" fill="#F4F1E4" />
-                  <polygon points="28,33 58,47 58,56 28,42" fill="#019833" />
-                  <polygon points="58,47 96,30 96,39 58,56" fill="#E6E1CE" />
-                </motion.svg>
+                  {/* 5. Floating 3D Isometric Globe */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '57.1429%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 100 100"
+                      className="block h-full w-full drop-shadow-[0_12px_18px_rgba(0,0,0,0.36)]"
+                      fill="none"
+                    >
+                      <path d="M36 18 A32 32 0 0 1 66 78" stroke="#FFCC00" strokeWidth="3.5" strokeLinecap="round" />
+                      <circle cx="50" cy="48" r="24" fill="#019833" />
+                      <path d="M50 24 A24 24 0 0 1 50 72 Z" fill="#017a29" />
+                      <path d="M36 38 C42 34 48 39 45 45 C42 50 35 48 34 42 Z" fill="#F4F1E4" />
+                      <path d="M52 44 C60 40 66 47 62 55 C57 60 51 54 52 44 Z" fill="#F4F1E4" />
+                      <line x1="50" y1="72" x2="50" y2="82" stroke="#FFCC00" strokeWidth="4" />
+                      <polygon points="34,84 50,79 66,84 50,89" fill="#FFCC00" />
+                    </svg>
+                  </span>
 
-                {/* 7. Bottom-Right: Floating 3D Isometric Academic Trophy */}
-                <motion.svg
-                  viewBox="0 0 110 110"
-                  animate={{ y: [0, -5, 0], rotate: [2, -1, 2] }}
-                  transition={{ duration: 5.4, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-                  className="pointer-events-none absolute -right-2 bottom-8 z-30 hidden h-16 w-16 drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)] sm:-right-4 sm:bottom-10 sm:block sm:h-[72px] sm:w-[72px]"
-                  fill="none"
-                >
-                  <path d="M32 32 C18 32 18 52 34 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
-                  <path d="M78 32 C92 32 92 52 76 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
-                  <path d="M31 24 L79 24 L74 52 C72 62 64 67 55 67 C46 67 38 62 36 52 Z" fill="#FFCC00" />
-                  <path d="M55 24 L79 24 L74 52 C72 62 64 67 55 67 Z" fill="#E6B800" />
-                  <ellipse cx="55" cy="24" rx="24" ry="5" fill="#FFE066" />
-                  <rect x="50" y="66" width="10" height="12" fill="#D9AB00" />
-                  <polygon points="33,82 55,74 77,82 55,90" fill="#F4F1E4" />
-                  <polygon points="33,82 55,90 55,100 33,92" fill="#1a261f" />
-                  <polygon points="55,90 77,82 77,92 55,100" fill="#D9D3BC" />
-                </motion.svg>
+                  {/* 6. Floating 3D Isometric Stacked Books */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '71.4286%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 120 110"
+                      className="block h-full w-full drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)]"
+                      fill="none"
+                    >
+                      <polygon points="18,68 62,48 104,66 60,86" fill="#019833" />
+                      <polygon points="18,68 60,86 60,97 18,79" fill="#016e24" />
+                      <polygon points="60,86 104,66 104,77 60,97" fill="#F4F1E4" />
+                      <polygon points="22,50 64,31 100,47 58,66" fill="#FFCC00" />
+                      <polygon points="22,50 58,66 58,76 22,60" fill="#D9AB00" />
+                      <polygon points="58,66 100,47 100,57 58,76" fill="#F4F1E4" />
+                      <polygon points="28,33 66,16 96,30 58,47" fill="#F4F1E4" />
+                      <polygon points="28,33 58,47 58,56 28,42" fill="#019833" />
+                      <polygon points="58,47 96,30 96,39 58,56" fill="#E6E1CE" />
+                    </svg>
+                  </span>
+
+                  {/* 7. Floating 3D Isometric Academic Trophy */}
+                  <span
+                    className="hero-orbit-object absolute left-0 top-0 flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 lg:h-24 lg:w-24"
+                    style={{ '--orbit-start': '85.7143%' } as React.CSSProperties}
+                  >
+                    <svg
+                      viewBox="0 0 110 110"
+                      className="block h-full w-full drop-shadow-[0_14px_20px_rgba(0,0,0,0.42)]"
+                      fill="none"
+                    >
+                      <path d="M32 32 C18 32 18 52 34 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
+                      <path d="M78 32 C92 32 92 52 76 54" stroke="#E0B000" strokeWidth="4" strokeLinecap="round" />
+                      <path d="M31 24 L79 24 L74 52 C72 62 64 67 55 67 C46 67 38 62 36 52 Z" fill="#FFCC00" />
+                      <path d="M55 24 L79 24 L74 52 C72 62 64 67 55 67 Z" fill="#E6B800" />
+                      <ellipse cx="55" cy="24" rx="24" ry="5" fill="#FFE066" />
+                      <rect x="50" y="66" width="10" height="12" fill="#D9AB00" />
+                      <polygon points="33,82 55,74 77,82 55,90" fill="#F4F1E4" />
+                      <polygon points="33,82 55,90 55,100 33,92" fill="#1a261f" />
+                      <polygon points="55,90 77,82 77,92 55,100" fill="#D9D3BC" />
+                    </svg>
+                  </span>
+                </div>
                 {/* Left BA (Cowo) */}
                 <motion.img
                   initial={{ opacity: 0, y: 24 }}
