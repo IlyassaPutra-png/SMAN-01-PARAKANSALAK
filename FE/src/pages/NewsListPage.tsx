@@ -72,7 +72,7 @@ export function NewsListPage() {
     : paginatedNews
 
   return (
-    <div>
+    <div className="bg-canvas pb-14 sm:pb-20">
       <PageHero
         breadcrumbs={[{ label: 'Berita' }]}
         eyebrow="Publikasi Sekolah"
@@ -85,74 +85,78 @@ export function NewsListPage() {
         }
       />
 
-      <section className="editorial-container py-10 sm:py-14 space-y-8">
-        {/* Search & Category Filter Bar */}
-        <div className="flex flex-col gap-4 rounded-[var(--radius-xl)] border border-line bg-surface p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            {newsCategories.map((category) => {
-              const isActive = selectedCategory === category
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => handleCategoryChange(category)}
-                  className={cn(
-                    'rounded-[var(--radius-full)] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm',
-                    isActive
-                      ? 'bg-primary text-ink shadow-[var(--shadow-xs)]'
-                      : 'bg-surface-muted text-ink-secondary hover:bg-line/70 hover:text-ink',
-                  )}
-                >
-                  {category}
-                </button>
-              )
-            })}
-          </div>
+      <section className="mt-6 sm:mt-8">
+        <div className="editorial-container">
+          <div className="space-y-8 rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:rounded-[32px] sm:p-10 lg:p-12">
+            {/* Search & Category Filter Bar */}
+            <div className="flex flex-col gap-4 rounded-2xl border border-line bg-canvas p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex flex-wrap items-center gap-2">
+                {newsCategories.map((category) => {
+                  const isActive = selectedCategory === category
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      onClick={() => handleCategoryChange(category)}
+                      className={cn(
+                        'rounded-[var(--radius-full)] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm',
+                        isActive
+                          ? 'bg-primary text-ink shadow-[var(--shadow-xs)]'
+                          : 'bg-surface text-ink-secondary hover:bg-line/70 hover:text-ink',
+                      )}
+                    >
+                      {category}
+                    </button>
+                  )
+                })}
+              </div>
 
-          <SearchInput
-            value={searchQuery}
-            onChange={handleSearchChange}
-            placeholder="Cari judul atau topik berita..."
-            ariaLabel="Cari berita"
-            className="lg:max-w-xs"
-          />
+              <SearchInput
+                value={searchQuery}
+                onChange={handleSearchChange}
+                placeholder="Cari judul atau topik berita..."
+                ariaLabel="Cari berita"
+                className="lg:max-w-xs"
+              />
+            </div>
+
+            {/* Featured Article */}
+            {showFeatured && <NewsCard article={featuredArticle} variant="featured" />}
+
+            {/* News Grid or Empty State */}
+            {filteredNews.length === 0 ? (
+              <EmptyState
+                title="Berita Tidak Ditemukan"
+                description="Tidak ada artikel yang cocok dengan kata kunci atau kategori yang dipilih."
+                action={
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setSelectedCategory('Semua')
+                      setSearchQuery('')
+                    }}
+                  >
+                    Reset Filter
+                  </Button>
+                }
+              />
+            ) : (
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {gridItems.map((article) => (
+                  <NewsCard key={article.id} article={article} />
+                ))}
+              </div>
+            )}
+
+            {/* Pagination */}
+            <Pagination
+              currentPage={currentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+              className="pt-4"
+            />
+          </div>
         </div>
-
-        {/* Featured Article */}
-        {showFeatured && <NewsCard article={featuredArticle} variant="featured" />}
-
-        {/* News Grid or Empty State */}
-        {filteredNews.length === 0 ? (
-          <EmptyState
-            title="Berita Tidak Ditemukan"
-            description="Tidak ada artikel yang cocok dengan kata kunci atau kategori yang dipilih."
-            action={
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setSelectedCategory('Semua')
-                  setSearchQuery('')
-                }}
-              >
-                Reset Filter
-              </Button>
-            }
-          />
-        ) : (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {gridItems.map((article) => (
-              <NewsCard key={article.id} article={article} />
-            ))}
-          </div>
-        )}
-
-        {/* Pagination */}
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={setCurrentPage}
-          className="pt-4"
-        />
       </section>
     </div>
   )

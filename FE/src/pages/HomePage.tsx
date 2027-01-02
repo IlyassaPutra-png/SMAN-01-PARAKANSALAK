@@ -41,9 +41,40 @@ export function HomePage() {
   const previewGallery = galleryItems.slice(0, 5)
   const upcomingEvents = schoolEvents.slice(0, 3)
 
+  const alumniHighlights = [
+    {
+      id: 'alumni-1',
+      name: 'Nama Alumni Contoh, S.E.',
+      role: 'Pengusaha',
+      year: 'Lulusan 2012',
+      quote: 'Disiplin dan keberanian mencoba hal baru saya dapatkan dari sekolah ini.',
+    },
+    {
+      id: 'alumni-2',
+      name: 'Nama Alumni Contoh, S.Ked.',
+      role: 'Dokter',
+      year: 'Lulusan 2014',
+      quote: 'Guru-gurunya mendorong kami berani bermimpi besar.',
+    },
+    {
+      id: 'alumni-3',
+      name: 'Nama Alumni Contoh, S.Pd., M.Pd.',
+      role: 'Dosen',
+      year: 'Lulusan 2010',
+      quote: 'Sekolah ini tempat saya belajar mencintai ilmu.',
+    },
+    {
+      id: 'alumni-4',
+      name: 'Nama Alumni Contoh, S.T.',
+      role: 'Insinyur / PNS',
+      year: 'Lulusan 2018',
+      quote: 'Fondasi karakter dari Parakansalak terasa sampai sekarang.',
+    },
+  ]
+
   return (
-    <div>
-      {/* C. Dark Charcoal & Slate Editorial Hero with 3D Architectural Shapes & Brand Ambassadors */}
+    <div className="bg-canvas pb-14 sm:pb-20 space-y-6 sm:space-y-8">
+      {/* C. Dark Charcoal & Slate Editorial Hero (Full-Bleed Edge-to-Edge) */}
       <section className="relative flex min-h-[640px] lg:min-h-[700px] items-end overflow-hidden border-b border-line bg-[#14171a] pt-24 sm:pt-28">
         {/* Authentic Campus Building Background (Softly Blurred) */}
         <img
@@ -403,15 +434,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* D. Quick Access Section — Warm Translucent Pastel Yellow Background */}
-      <section className="relative overflow-hidden bg-pastel-yellow-soft py-16 sm:py-20 lg:py-24">
-        <DotMatrix className="pointer-events-none absolute right-8 top-10 h-32 w-32 text-primary-dark opacity-45 hidden lg:block" />
-        <div className="editorial-container relative z-10">
-          <SectionHeading
-            eyebrow="Akses Cepat"
-            title="Jelajahi Layanan & Informasi Utama"
-            subtitle="Navigasi terstruktur menuju informasi kelembagaan, kegiatan akademik, dan publikasi sekolah."
-          />
+      {/* D. Quick Access Section — Boxed Container */}
+      <section>
+        <div className="editorial-container">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <DotMatrix className="pointer-events-none absolute right-8 top-10 hidden h-32 w-32 text-primary-dark opacity-35 lg:block" />
+            <div className="relative z-10">
+              <SectionHeading
+                eyebrow="01 / Akses Cepat"
+                title="Jelajahi Layanan & Informasi Utama"
+                subtitle="Navigasi terstruktur menuju informasi kelembagaan, kegiatan akademik, dan publikasi sekolah."
+              />
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-12">
             {/* 01 Large Featured Tile: Profil */}
@@ -555,13 +588,17 @@ export function HomePage() {
                 <p className="text-xs text-ink-secondary">Alamat, peta lokasi, & layanan pesan</p>
               </div>
             </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* E. About the School — Warm Translucent Pastel Yellow Band */}
-      <section className="relative overflow-hidden border-y border-line bg-pastel-yellow editorial-grid-pattern py-16 sm:py-20 lg:py-24">
-        <div className="editorial-container grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      {/* E. About the School — Boxed Container */}
+      <section>
+        <div className="editorial-container">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-line bg-surface editorial-grid-pattern p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="relative">
               {/* Architectural yellow offset backdrop */}
@@ -644,14 +681,16 @@ export function HomePage() {
                 <span>Pelajari Profil Lengkap</span>
               </Button>
             </div>
+            </div>
           </div>
+        </div>
         </div>
       </section>
 
       {/* F. School Statistics (Deep Forest Contrast Band) */}
-      <section className="bg-canvas py-16 sm:py-20">
+      <section>
         <div className="editorial-container">
-          <div className="relative overflow-hidden rounded-[var(--radius-xl)] border border-line bg-forest-deep px-6 py-12 text-white shadow-[var(--shadow-lg)] sm:px-12 sm:py-14">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-line bg-forest-deep px-6 py-12 text-white shadow-[var(--shadow-lg)] sm:px-12 sm:py-14">
             <CrestWatermark className="absolute -right-12 -top-12 h-80 w-80 text-primary" />
             <div className="relative z-10 flex flex-col justify-between gap-4 border-b border-white/15 pb-7 sm:flex-row sm:items-end">
               <div>
@@ -694,108 +733,163 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* G. Latest News */}
-      <section className="bg-pastel-yellow-soft py-16 sm:py-20 lg:py-24">
+      {/* G. Latest News — Boxed Container */}
+      <section>
         <div className="editorial-container">
-          <SectionHeading
-            eyebrow="Kabar Sekolah"
-            title="Berita & Informasi Terbaru"
-            subtitle="Liputan kegiatan pembelajaran, agenda kesiswaan, dan pengumuman resmi sekolah."
-            action={
-              <Button to="/berita" variant="outline" size="md">
-                <span>Lihat Semua Berita</span>
+          <div className="rounded-[28px] sm:rounded-[32px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <SectionHeading
+              eyebrow="03 / Kabar Sekolah"
+              title="Berita & Informasi Terbaru"
+              subtitle="Liputan kegiatan pembelajaran, agenda kesiswaan, dan pengumuman resmi sekolah."
+              action={
+                <Button to="/berita" variant="outline" size="md">
+                  <span>Lihat Semua Berita</span>
+                </Button>
+              }
+            />
+
+            <div className="mt-10 space-y-6">
+              {featuredNews && <NewsCard article={featuredNews} variant="featured" />}
+
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {secondaryNews.map((article) => (
+                  <NewsCard key={article.id} article={article} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H. School Achievements — Boxed Container */}
+      <section>
+        <div className="editorial-container">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <DotMatrix className="pointer-events-none absolute right-8 top-8 hidden h-32 w-32 text-secondary opacity-25 lg:block" />
+            <div className="relative z-10">
+              <SectionHeading
+                eyebrow="04 / Rekam Jejak"
+                title="Prestasi Siswa & Sekolah"
+                subtitle="Apresiasi atas dedikasi peserta didik dalam bidang akademik, sains, olahraga, seni, dan kepemimpinan."
+                accent="green"
+                action={
+                  <Button to="/prestasi" variant="secondary" size="md">
+                    <span>Semua Prestasi</span>
+                  </Button>
+                }
+              />
+
+              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {topAchievements.map((item) => (
+                  <AchievementCard key={item.id} item={item} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* H2. Alumni Sukses — Section Baru sesuai Referensi */}
+      <section>
+        <div className="editorial-container">
+          <div className="rounded-[28px] sm:rounded-[32px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <SectionHeading
+              eyebrow="05 — Alumni Sukses"
+              title="Alumni yang Menginspirasi"
+              subtitle="Lulusan SMAN 1 Parakansalak yang berkarya di berbagai bidang. Data contoh, menunggu data resmi alumni."
+              accent="green"
+            />
+
+            <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {alumniHighlights.map((alumni) => (
+                <div
+                  key={alumni.id}
+                  className="flex flex-col justify-between rounded-2xl border border-line bg-canvas p-4 shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:border-secondary/50 hover:shadow-[var(--shadow-md)]"
+                >
+                  <div>
+                    <div className="flex aspect-[4/3] w-full items-center justify-center rounded-xl border border-secondary/20 bg-secondary-light/70">
+                      <span className="font-display text-xs font-bold text-secondary-dark">
+                        Foto Alumni
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-base font-bold text-ink">
+                      {alumni.name}
+                    </h3>
+                    <p className="mt-1 text-xs font-bold text-secondary-dark">{alumni.role}</p>
+                    <p className="text-[11px] font-medium text-ink-muted">{alumni.year}</p>
+                    <p className="mt-2.5 text-xs italic leading-relaxed text-ink-secondary">
+                      “{alumni.quote}”
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex justify-center">
+              <Button to="/profil" variant="dark" size="lg" className="rounded-full px-7">
+                <span>Lihat Semua Alumni Menginspirasi →</span>
               </Button>
-            }
-          />
+            </div>
+          </div>
+        </div>
+      </section>
 
-          <div className="mt-10 space-y-6">
-            {featuredNews && <NewsCard article={featuredNews} variant="featured" />}
+      {/* I. School Gallery Preview — Boxed Container */}
+      <section>
+        <div className="editorial-container">
+          <div className="rounded-[28px] sm:rounded-[32px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <SectionHeading
+              eyebrow="06 / Dokumentasi Visual"
+              title="Galeri Aktivitas & Lingkungan"
+              subtitle="Potret suasana pembelajaran, fasilitas, dan kegiatan peserta didik."
+              action={
+                <Button to="/galeri" variant="outline" size="md">
+                  <span>Buka Galeri Lengkap</span>
+                </Button>
+              }
+            />
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {secondaryNews.map((article) => (
-                <NewsCard key={article.id} article={article} />
+            <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+              {previewGallery.map((item, idx) => (
+                <Link
+                  key={item.id}
+                  to="/galeri"
+                  className={
+                    idx === 0
+                      ? 'group relative col-span-2 row-span-2 overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface-muted shadow-[var(--shadow-sm)]'
+                      : 'group relative overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface-muted shadow-[var(--shadow-sm)]'
+                  }
+                >
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    loading="lazy"
+                    className={
+                      idx === 0
+                        ? 'h-full min-h-[280px] w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                        : 'aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                    }
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-[#111913]/85 px-4 py-3.5 text-white">
+                    <span className="inline-block rounded bg-primary px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-ink">
+                      {item.category}
+                    </span>
+                    <p className="mt-1.5 font-display text-sm font-bold leading-snug text-white line-clamp-2">
+                      {item.title}
+                    </p>
+                  </div>
+                </Link>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* H. School Achievements — Warm Translucent Pastel Yellow */}
-      <section className="relative overflow-hidden border-y border-line bg-pastel-yellow py-16 sm:py-20 lg:py-24">
-        <DotMatrix className="pointer-events-none absolute left-8 bottom-8 h-32 w-32 text-secondary opacity-35 hidden lg:block" />
-        <div className="editorial-container relative z-10">
-          <SectionHeading
-            eyebrow="Rekam Jejak"
-            title="Prestasi Siswa & Sekolah"
-            subtitle="Apresiasi atas dedikasi peserta didik dalam bidang akademik, sains, olahraga, seni, dan kepemimpinan."
-            accent="green"
-            action={
-              <Button to="/prestasi" variant="secondary" size="md">
-                <span>Semua Prestasi</span>
-              </Button>
-            }
-          />
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {topAchievements.map((item) => (
-              <AchievementCard key={item.id} item={item} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* I. School Gallery Preview */}
-      <section className="bg-canvas py-16 sm:py-20 lg:py-24">
+      {/* J. Upcoming Events + K. PPDB/SPMB Highlight — Boxed Warm Yellow Container */}
+      <section>
         <div className="editorial-container">
-          <SectionHeading
-            eyebrow="Dokumentasi Visual"
-            title="Galeri Aktivitas & Lingkungan"
-            subtitle="Potret suasana pembelajaran, fasilitas, dan kegiatan peserta didik."
-            action={
-              <Button to="/galeri" variant="outline" size="md">
-                <span>Buka Galeri Lengkap</span>
-              </Button>
-            }
-          />
-
-          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
-            {previewGallery.map((item, idx) => (
-              <Link
-                key={item.id}
-                to="/galeri"
-                className={
-                  idx === 0
-                    ? 'group relative col-span-2 row-span-2 overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface-muted shadow-[var(--shadow-sm)]'
-                    : 'group relative overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface-muted shadow-[var(--shadow-sm)]'
-                }
-              >
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className={
-                    idx === 0
-                      ? 'h-full min-h-[280px] w-full object-cover transition-transform duration-500 group-hover:scale-105'
-                      : 'aspect-[4/3] h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
-                  }
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-[#111913]/85 px-4 py-3.5 text-white">
-                  <span className="inline-block rounded bg-primary px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-ink">
-                    {item.category}
-                  </span>
-                  <p className="mt-1.5 font-display text-sm font-bold leading-snug text-white line-clamp-2">
-                    {item.title}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* J. Upcoming Events + K. PPDB/SPMB Highlight */}
-      <section className="border-t border-line bg-pastel-yellow-soft py-16 sm:py-20 lg:py-24">
-        <div className="editorial-container grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="rounded-[28px] sm:rounded-[32px] border border-primary/40 bg-primary-soft p-6 shadow-[var(--shadow-sm)] sm:p-10 lg:p-12">
+            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Upcoming Events */}
           <div className="space-y-6 lg:col-span-7">
             <div className="flex items-end justify-between gap-4">
@@ -870,6 +964,8 @@ export function HomePage() {
                 </Button>
               </div>
             </Card>
+            </div>
+            </div>
           </div>
         </div>
       </section>

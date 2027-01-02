@@ -1,7 +1,5 @@
 import * as React from 'react'
 import { Breadcrumb, type BreadcrumbItem } from './Breadcrumb'
-import { Badge } from './Badge'
-import { CrestWatermark, DotMatrix } from './EditorialMotifs'
 import { cn } from '@/lib/utils'
 
 export interface PageHeroProps {
@@ -24,25 +22,41 @@ export function PageHero({
   return (
     <section
       className={cn(
-        'relative overflow-hidden border-b border-line bg-pastel-yellow editorial-grid-pattern pt-24 sm:pt-28',
+        'relative overflow-hidden border-b border-line bg-[#14171a] pt-28 pb-12 sm:pt-32 sm:pb-14',
         className,
       )}
     >
-      <CrestWatermark className="pointer-events-none absolute -right-12 -top-12 h-72 w-72 text-secondary opacity-70" />
-      <DotMatrix className="pointer-events-none absolute bottom-4 left-6 h-24 w-24 text-primary-dark opacity-60 hidden lg:block" />
+      <img
+        src="/bg-sman.webp"
+        alt="Gedung SMA Negeri 1 Parakansalak"
+        className="absolute inset-0 h-full w-full scale-[1.03] object-cover object-center blur-[2px]"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#111316]/94 via-[#16191d]/82 to-[#111316]/60"
+        aria-hidden="true"
+      />
 
-      <div className="editorial-container relative z-10 py-10 sm:py-14">
-        <Breadcrumb items={breadcrumbs} className="mb-6" />
+      <div className="editorial-container relative z-10">
+        <Breadcrumb
+          items={breadcrumbs}
+          className="mb-4 text-white/70 [&_a]:text-white/75 [&_a:hover]:text-primary [&_span]:text-white [&_svg]:text-white/45"
+        />
 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-3.5">
+          <div className="max-w-3xl space-y-2.5">
             {eyebrow && (
-              <Badge variant="yellow" size="md">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-primary">
                 {eyebrow}
-              </Badge>
+              </p>
             )}
-            <h1 className="text-h1">{title}</h1>
-            {description && <p className="text-lead max-w-2xl">{description}</p>}
+            <h1 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              {title}
+            </h1>
+            {description && (
+              <p className="max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+                {description}
+              </p>
+            )}
           </div>
           {aside && <div className="shrink-0">{aside}</div>}
         </div>
