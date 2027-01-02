@@ -11,6 +11,7 @@ import { GalleryPage } from '@/pages/GalleryPage'
 import { CalendarPage } from '@/pages/CalendarPage'
 import { PpdbPage } from '@/pages/PpdbPage'
 import { ContactPage } from '@/pages/ContactPage'
+import { AlumniPage } from '@/pages/AlumniPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
           <Route path="/profil" element={<ProfilePage />} />
+          <Route path="/alumni" element={<AlumniPage />} />
           <Route path="/akademik" element={<AcademicPage />} />
           <Route path="/berita" element={<NewsListPage />} />
           <Route path="/berita/:slug" element={<NewsDetailPage />} />

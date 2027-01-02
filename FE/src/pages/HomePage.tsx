@@ -826,8 +826,8 @@ export function HomePage() {
             </div>
 
             <div className="mt-8 flex justify-center">
-              <Button to="/profil" variant="dark" size="lg" className="rounded-full px-7">
-                <span>Lihat Semua Alumni Menginspirasi →</span>
+              <Button to="/alumni" variant="dark" size="lg" className="rounded-full px-7">
+                <span>Lihat Semua Alumni Menginspirasi</span>
               </Button>
             </div>
           </div>
