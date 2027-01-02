@@ -40,7 +40,7 @@ export function GalleryPage() {
   }, [activeIndex, filteredItems.length])
 
   return (
-    <div>
+    <div className="bg-canvas pb-14 sm:pb-20">
       <PageHero
         breadcrumbs={[{ label: 'Galeri' }]}
         eyebrow="Arsip Visual"
@@ -53,65 +53,69 @@ export function GalleryPage() {
         }
       />
 
-      <section className="editorial-container py-10 sm:py-14 space-y-8">
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 rounded-[var(--radius-xl)] border border-line bg-surface p-4">
-          {galleryCategories.map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setSelectedCategory(cat)
-                setActiveIndex(null)
-              }}
-              className={cn(
-                'rounded-[var(--radius-full)] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm',
-                selectedCategory === cat
-                  ? 'bg-primary text-ink shadow-[var(--shadow-xs)]'
-                  : 'bg-surface-muted text-ink-secondary hover:bg-line/70 hover:text-ink',
-              )}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+      <section className="mt-6 sm:mt-8">
+        <div className="editorial-container">
+          <div className="space-y-8 rounded-[28px] border border-line bg-surface p-6 shadow-[var(--shadow-sm)] sm:rounded-[32px] sm:p-10 lg:p-12">
+            {/* Category Filters */}
+            <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-canvas p-4">
+              {galleryCategories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(cat)
+                    setActiveIndex(null)
+                  }}
+                  className={cn(
+                    'rounded-[var(--radius-full)] px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer sm:text-sm',
+                    selectedCategory === cat
+                      ? 'bg-primary text-ink shadow-[var(--shadow-xs)]'
+                      : 'bg-surface text-ink-secondary hover:bg-line/70 hover:text-ink',
+                  )}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
 
-        {/* Photo Grid */}
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredItems.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              className="group relative overflow-hidden rounded-[var(--radius-xl)] border border-line bg-surface text-left shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] cursor-pointer"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute right-3 top-3 rounded-full bg-ink/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
-                  <Expand className="h-4 w-4" />
-                </div>
-              </div>
-              <div className="p-4 space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <Badge variant="green" size="sm">
-                    {item.category}
-                  </Badge>
-                  <span className="text-xs text-ink-muted">
-                    {formatIndonesianDate(item.date, 'd MMM yyyy')}
-                  </span>
-                </div>
-                <h2 className="font-display text-base font-bold text-ink">{item.title}</h2>
-                <p className="text-xs leading-relaxed text-ink-secondary line-clamp-2">
-                  {item.caption}
-                </p>
-              </div>
-            </button>
-          ))}
+            {/* Photo Grid */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredItems.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setActiveIndex(idx)}
+                  className="group relative overflow-hidden rounded-[var(--radius-xl)] border border-line bg-canvas text-left shadow-[var(--shadow-xs)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] cursor-pointer"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-muted">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute right-3 top-3 rounded-full bg-ink/70 p-2 text-white opacity-0 transition-opacity group-hover:opacity-100">
+                      <Expand className="h-4 w-4" />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5 p-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <Badge variant="green" size="sm">
+                        {item.category}
+                      </Badge>
+                      <span className="text-xs text-ink-muted">
+                        {formatIndonesianDate(item.date, 'd MMM yyyy')}
+                      </span>
+                    </div>
+                    <h2 className="font-display text-base font-bold text-ink">{item.title}</h2>
+                    <p className="text-xs leading-relaxed text-ink-secondary line-clamp-2">
+                      {item.caption}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
