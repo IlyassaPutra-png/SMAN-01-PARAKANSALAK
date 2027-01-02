@@ -633,7 +633,7 @@ export function HomePage() {
                 <div className="p-6 sm:p-7 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-secondary-dark">
-                      Visi Sekolah (Ilustratif)
+                      Visi Sekolah
                     </span>
                     <Badge variant="green" size="sm">
                       Identitas Resmi

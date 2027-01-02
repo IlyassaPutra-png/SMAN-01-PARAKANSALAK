@@ -343,7 +343,7 @@ export function ProfilePage() {
               <SectionHeading
                 eyebrow="Arah & Tujuan"
                 title="Visi & Misi Sekolah"
-                subtitle="Komitmen bersama dalam membentuk karakter dan kompetensi peserta didik (teks ilustratif menunggu dokumen KOSP resmi)."
+                subtitle="Komitmen bersama dalam membentuk insan berprestasi, berkarakter, mandiri, dan berbudaya lingkungan."
                 align="center"
               />
 
