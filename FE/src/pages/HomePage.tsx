@@ -147,7 +147,7 @@ export function HomePage() {
                   >
                     <ellipse
                       className="hero-orbit-track"
-                      cx="50%"
+                      cx="55%"
                       cy="45%"
                       fill="none"
                       stroke="rgba(255, 255, 255, 0.22)"
