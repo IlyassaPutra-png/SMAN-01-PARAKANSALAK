@@ -78,13 +78,13 @@ export function HomePage() {
         </div>
 
         <div className="editorial-container relative z-10 w-full">
-          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-4">
-            {/* Left Editorial Typography */}
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12 lg:grid-rows-[auto_auto] lg:gap-x-4 lg:gap-y-0">
+            {/* Left Editorial Headline (Mobile Row 1, Desktop Top-Left) */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="space-y-6 pb-12 pt-6 sm:pb-16 lg:col-span-6 lg:pb-20 lg:pt-10"
+              className="space-y-6 pt-6 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pb-6 lg:pt-10"
             >
               <div className="flex items-center gap-3">
                 <span className="h-2 w-2 rotate-45 bg-primary" />
@@ -99,57 +99,10 @@ export function HomePage() {
                 <span className="text-primary">Generasi Cerdas &amp; Berkarakter</span>{' '}
                 yang Berdaya Saing.
               </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-                {schoolInfo.hero.subheadline}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <Button
-                  to="/profil"
-                  variant="primary"
-                  size="lg"
-                  className="h-12 px-6 text-sm font-bold shadow-[var(--shadow-sm)]"
-                >
-                  <span>Tentang Kami</span>
-                </Button>
-                <Button
-                  to="/ppdb"
-                  variant="outline"
-                  size="lg"
-                  className="h-12 border-white bg-white px-6 text-sm font-bold text-ink hover:bg-primary-soft"
-                >
-                  <span>SPMB / PPDB</span>
-                </Button>
-              </div>
-
-              {/* Minimalist Editorial Stat Strip */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-white/90">
-                <div>
-                  <p className="font-display text-lg font-extrabold text-primary">900+</p>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
-                    Peserta Didik
-                  </p>
-                </div>
-                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
-                <div>
-                  <p className="font-display text-lg font-extrabold text-white">Kurikulum</p>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
-                    Nasional &amp; Riset
-                  </p>
-                </div>
-                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
-                <div>
-                  <p className="font-display text-lg font-extrabold text-secondary-light">Negeri</p>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
-                    Kab. Sukabumi
-                  </p>
-                </div>
-              </div>
             </motion.div>
 
-            {/* Right Large Brand Ambassadors with 3D Architectural Editorial Stage */}
-            <div className="relative flex items-end justify-center self-end lg:col-span-6 lg:justify-end">
+            {/* Right Large Brand Ambassadors with 3D Architectural Editorial Stage (Mobile Row 2, Desktop Right Span-2) */}
+            <div className="relative flex items-end justify-center self-end pt-2 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:justify-end lg:pt-0">
               {/* 3D Isometric & Layered Architectural Composition (Anti-AI-Slop) */}
               <div
                 className="pointer-events-none absolute bottom-0 left-1/2 h-[340px] w-[310px] -translate-x-1/2 [perspective:1100px] sm:h-[430px] sm:w-[410px] lg:left-auto lg:right-2 lg:translate-x-0 lg:h-[500px] lg:w-[470px]"
@@ -371,8 +324,81 @@ export function HomePage() {
                   alt="Duta Pelajar Putri SMA Negeri 1 Parakansalak"
                   className="relative z-20 -ml-4 h-[380px] w-auto select-none object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.5)] sm:-ml-6 sm:h-[475px] lg:h-[555px] xl:h-[605px]"
                 />
+
+                {/* Soft Grounding Fade + 3D Architectural Stage Plinth (Alas Foto) */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-[25] h-14 bg-gradient-to-t from-[#14171a] via-[#14171a]/75 to-transparent sm:h-16"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -inset-x-3 bottom-0 z-30 sm:-inset-x-5"
+                  aria-hidden="true"
+                >
+                  {/* Upper Solid Two-Tone Trim (No Gradient) */}
+                  <div className="mx-4 flex h-2 overflow-hidden rounded-t-xl border-x border-t border-white/20 shadow-[0_-4px_14px_rgba(0,0,0,0.45)] sm:mx-6 sm:h-2.5">
+                    <span className="h-full w-2/3 bg-primary" />
+                    <span className="h-full w-1/3 bg-secondary" />
+                  </div>
+                  {/* Main 3D Forest-Slate Base */}
+                  <div className="h-4 rounded-xl border border-white/15 border-b-[4px] border-b-[#090d0b] bg-[#1a261f] shadow-[0_12px_24px_rgba(0,0,0,0.6)] sm:h-5" />
+                </div>
               </div>
             </div>
+
+            {/* Left Editorial Subheadline, CTAs & Stat Strip (Mobile Row 3, Desktop Bottom-Left) */}
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="space-y-6 pb-10 sm:pb-14 lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start lg:pb-20"
+            >
+              <p className="max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
+                {schoolInfo.hero.subheadline}
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <Button
+                  to="/profil"
+                  variant="primary"
+                  size="lg"
+                  className="h-12 px-6 text-sm font-bold shadow-[var(--shadow-sm)]"
+                >
+                  <span>Tentang Kami</span>
+                </Button>
+                <Button
+                  to="/ppdb"
+                  variant="outline"
+                  size="lg"
+                  className="h-12 border-white bg-white px-6 text-sm font-bold text-ink hover:bg-primary-soft"
+                >
+                  <span>SPMB / PPDB</span>
+                </Button>
+              </div>
+
+              {/* Minimalist Editorial Stat Strip */}
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-white/90">
+                <div>
+                  <p className="font-display text-lg font-extrabold text-primary">900+</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Peserta Didik
+                  </p>
+                </div>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-white">Kurikulum</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Nasional &amp; Riset
+                  </p>
+                </div>
+                <span className="h-7 w-px bg-white/15" aria-hidden="true" />
+                <div>
+                  <p className="font-display text-lg font-extrabold text-secondary-light">Negeri</p>
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-white/65">
+                    Kab. Sukabumi
+                  </p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
